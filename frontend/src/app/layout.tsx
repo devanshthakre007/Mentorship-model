@@ -9,7 +9,7 @@ const body = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "AI — Signal Mentor",
+  title: "AI — Mentorship",
   description:
     "Notion-style AI mentor assistant grounded in books and YouTube transcripts.",
 };

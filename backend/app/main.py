@@ -16,7 +16,7 @@ logging.basicConfig(
 settings = get_settings()
 
 app = FastAPI(
-    title="Strategic Mentor API",
+    title="Mentorship API",
     description=(
         "Hybrid-retrieval mentor assistant inspired by a public figure's frameworks "
         "and communication style. Not an impersonation of the real person."
@@ -38,7 +38,7 @@ app.include_router(router, prefix="/api")
 @app.get("/")
 def root():
     return {
-        "name": "Strategic Mentor API",
+        "name": "Mentorship API",
         "style_inspired_by": settings.style_figure,
         "disclaimer": "Style-inspired mentor assistant. Not the real person.",
         "docs": "/docs",

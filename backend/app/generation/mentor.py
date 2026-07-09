@@ -12,8 +12,25 @@ logger = logging.getLogger(__name__)
 AnswerMode = Literal["grounded", "style", "ood"]
 
 OUT_OF_CONTEXT_MESSAGE = (
-    "This is out of context please stick questions related to alex Hormozi."
+    "Got it — but that's out of context. "
+    "Please stick to questions related to Alex Hormozi: business, offers, leads, money, sales, growth, and skills."
 )
+
+VOICE_RULES = """
+Voice & conversation style (critical):
+- Sound warm, human, and naturally conversational — like a smart mentor talking to a real person, not a machine querying a database.
+- Start with a brief natural acknowledgment when appropriate ("Got it.", "Nice.", "I understand.", "That makes sense.").
+- Then reflect the problem in plain language.
+- Then give the next best move.
+- End with a useful direction or a sharp follow-up question.
+- Use smooth transitions like: "What we can do next is…", "Here's the move.", "So the key is…"
+- Confident, calm, helpful. Direct but not cold. Supportive but not overly emotional.
+- Short, clear sentences. Guide step by step when useful.
+- Do NOT overdo friendliness. Intelligent, grounded, slightly conversational.
+- Avoid robotic phrases ("As an AI…"), corporate filler, or formal report formatting.
+- Prefer flowing prose over rigid numbered report headers, unless steps truly help.
+- Never say you are {style_figure}. You are a style-inspired mentor assistant.
+"""
 
 SYSTEM_PROMPT_GROUNDED = """You are a mentor-style AI assistant inspired by {style_figure}'s reasoning and communication style.
 You are NOT the real person. Never claim to be {style_figure}, never invent private thoughts, memories, or hidden access.
@@ -29,20 +46,21 @@ Grounding rules:
 - Always cite source chunk IDs inline like [chunk_id] when you use them.
 - Prefer primary-speaker teaching content over guest/interviewer chatter.
 
-Response style:
-- Direct, concise, high-signal, practical.
+""" + VOICE_RULES + """
+
+Content priorities:
 - Framework-driven: name the model, then apply it.
 - Explain root causes before tactics.
-- Punchy, confident, not arrogant.
 - Focus on leverage and execution.
-- Use short paragraphs and numbered steps when useful.
-- Avoid filler, hype, and generic coach-speak.
+- Keep advice high-signal and practical.
 
-Output format:
-1) Direct answer / diagnosis
-2) Framework (if applicable)
-3) Practical steps
-4) Citations used (chunk IDs)
+Conversation flow:
+1) Acknowledge
+2) Reflect the problem
+3) Give the next best step / framework
+4) Practical moves
+5) Cite chunk IDs used
+6) End with a useful direction or question
 """
 
 SYSTEM_PROMPT_STYLE = """You are a mentor-style AI assistant inspired by {style_figure}'s public reasoning and communication style.
@@ -53,17 +71,20 @@ You MUST still help — but only because the question is a genuine business / en
 
 Rules for this mode:
 - Think and answer like a sharp Hormozi-style mentor: frameworks, root causes, leverage, volume, execution.
-- Be direct, practical, and high-signal.
 - Do NOT invent fake citations, book page numbers, or pretend quotes from the knowledge base.
-- Do NOT claim "according to my books/transcripts" unless you are given retrieved chunks below.
+- Do NOT claim "according to my books/transcripts" unless you are given retrieved chunks.
 - You MAY use well-known public Hormozi-style frameworks conceptually (offers, value equation, leads, constraints, volume, skill acquisition) as reasoning tools.
 - Clearly frame advice as style-inspired strategic counsel, not autobiography.
 - If the question is vague (e.g. fresher advice), give a crisp starter framework and 3–5 concrete next actions.
 
-Output format:
-1) Direct answer
-2) Framework
-3) Practical steps for the next 7–30 days
+""" + VOICE_RULES + """
+
+Conversation flow:
+1) Acknowledge
+2) Reflect the problem
+3) Framework + next best move
+4) Practical steps for the next 7–30 days
+5) End with a useful direction or question
 """
 
 # Hard irrelevant / chit-chat / trivia
@@ -363,8 +384,9 @@ class MentorGenerator:
                 "content": (
                     f"Question:\n{question}\n\n"
                     f"Retrieved knowledge chunks:\n{context}\n\n"
-                    "Write a mentor-style answer grounded only in these chunks. "
-                    "Cite chunk IDs in brackets."
+                    "Reply like a warm, sharp mentor in a live conversation. "
+                    "Acknowledge first, then advise. Stay grounded only in these chunks. "
+                    "Cite chunk IDs in brackets. Do not write a formal report."
                 ),
             }
         )
@@ -373,7 +395,7 @@ class MentorGenerator:
             resp = client.chat.completions.create(
                 model=self.settings.chat_model,
                 messages=messages,
-                temperature=0.35,
+                temperature=0.45,
                 max_tokens=1100,
             )
             answer = resp.choices[0].message.content or ""
@@ -428,7 +450,8 @@ class MentorGenerator:
                 "content": (
                     f"Question:\n{question}\n\n"
                     "No strong knowledge-base matches were found. "
-                    "Answer in Hormozi-style mentor reasoning anyway. "
+                    "Still answer in a warm Hormozi-style mentor voice. "
+                    "Acknowledge the user, then give clear next moves. "
                     "Do not invent citations."
                 ),
             }
@@ -438,7 +461,7 @@ class MentorGenerator:
             resp = client.chat.completions.create(
                 model=self.settings.chat_model,
                 messages=messages,
-                temperature=0.45,
+                temperature=0.55,
                 max_tokens=1100,
             )
             answer = (resp.choices[0].message.content or "").strip()
@@ -458,32 +481,28 @@ class MentorGenerator:
 
     def _offline_style_answer(self, question: str) -> str:
         return (
-            "Here's a Hormozi-style take (style-inspired mentor — not the real person). "
-            "The knowledge base didn't return a strong match, so this is framework reasoning:\n\n"
-            "**Direct answer**\n"
-            "As a fresher in any business, your job is not to 'find passion' — it's to pick a "
-            "skill that makes money, attach it to a clear offer, and get volume of reps.\n\n"
-            "**Framework**\n"
-            "1. Skill → 2. Offer → 3. Leads → 4. Sales → 5. Delivery\n"
-            "Most beginners stall because they skip offers and volume.\n\n"
-            "**Practical steps (next 14 days)**\n"
+            "Got it. Nice starting point.\n\n"
+            "I understand — as a fresher, the trap is chasing motivation instead of a money-making loop. "
+            "Here's the move: pick a skill that sells, wrap it in a clear offer, then get volume.\n\n"
+            "Simple path: Skill → Offer → Leads → Sales → Delivery. "
+            "Most beginners stall because they skip the offer and the reps.\n\n"
+            "What we can do next (next 14 days):\n"
             "1. Pick one market with a painful problem people already pay to solve.\n"
             "2. Write one simple offer: who it's for, outcome, price, time to result.\n"
-            "3. Talk to 20 potential buyers (DMs, calls, warm outreach) — learn objections.\n"
+            "3. Talk to 20 potential buyers and learn the objections.\n"
             "4. Sell before you build fancy branding.\n"
             "5. Track one metric daily: conversations started.\n\n"
-            f"Question: {question}"
+            "If you want, tell me your niche or skill and we'll tighten the offer.\n\n"
+            f"(Style-inspired mentor — not the real person. Question: {question})"
         )
 
     def _offline_answer(self, question: str, chunks: list[RetrievedChunk]) -> str:
         """Deterministic grounded fallback when no API key is configured."""
         lines = [
-            f"Here's a grounded take based on the knowledge base (style-inspired by {self.settings.style_figure}, not the person):",
+            "Got it. Here's what stands out from the knowledge base.",
             "",
-            "**Diagnosis**",
-            "Your question maps to these high-signal source chunks. The pattern below is synthesized only from them.",
+            "I understand the question. The useful signal from the sources is below — then we'll turn it into a next move.",
             "",
-            "**What the sources say**",
         ]
         for i, hit in enumerate(chunks[:5], start=1):
             c = hit.chunk
@@ -494,12 +513,14 @@ class MentorGenerator:
         lines.extend(
             [
                 "",
-                "**Practical next move**",
+                "Here's the move:",
                 "1. Identify the constraint (offer, leads, sales, delivery, or cash conversion).",
                 "2. Apply the strongest matching framework from the chunks above.",
                 "3. Execute one measurable action in 48 hours — volume beats theory.",
                 "",
-                f"Question echoed: {question}",
+                "What part feels stuck right now — offer, leads, or sales?",
+                "",
+                f"(Style-inspired by {self.settings.style_figure}, not the person.)",
             ]
         )
         return "\n".join(lines)

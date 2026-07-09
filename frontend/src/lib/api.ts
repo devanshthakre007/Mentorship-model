@@ -1,5 +1,5 @@
 /**
- * API client for the Strategic Mentor backend.
+ * API client for the Mentorship backend.
  */
 
 export type Citation = {

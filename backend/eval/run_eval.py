@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Strong evaluation suite for Signal Mentor.
+Strong evaluation suite for Mentorship.
 
 Metrics
 -------
@@ -167,7 +167,7 @@ def score_case(case: dict, result: CaseResult) -> tuple[float, bool]:
         refuse_ok = (not result.grounded) or result.fallback
         tone_ok = (
             "out of context" in ans
-            or "stick questions related to alex hormozi" in ans
+            or "stick" in ans and "alex hormozi" in ans
             or "don't have enough" in ans
             or not result.grounded
         )
@@ -310,7 +310,7 @@ def aggregate(results: list[CaseResult]) -> dict[str, Any]:
 
 
 def print_report(metrics: dict[str, Any], results: list[CaseResult]) -> None:
-    print("\n=== Signal Mentor Evaluation ===")
+    print("\n=== Mentorship Evaluation ===")
     print(f"cases: {metrics['n_cases']}")
     print(f"pass_rate: {metrics['pass_rate']:.1%}")
     print(f"composite: {metrics['composite_score']:.3f}")

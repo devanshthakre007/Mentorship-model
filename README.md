@@ -1,4 +1,4 @@
-# Signal Mentor — Hormozi-style Strategic Advisor
+# Mentorship — Hormozi-style Strategic Advisor
 
 A full-stack **style-inspired** mentor assistant grounded in your uploaded Alex Hormozi JSON sources (YouTube transcripts + books). It uses **hybrid retrieval** (BM25 + dense) with **reranking**, then generates direct, framework-driven answers with citations.
 

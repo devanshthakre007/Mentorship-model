@@ -25,7 +25,7 @@ class Settings(BaseSettings):
     logs_dir: Path = ROOT / "data" / "logs"
 
     # Mentor identity (style-inspired, not impersonation)
-    mentor_name: str = "Strategic Mentor"
+    mentor_name: str = "Mentorship"
     style_figure: str = "Alex Hormozi"
     persona_slug: str = "alex_hormozi"
 

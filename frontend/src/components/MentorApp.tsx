@@ -112,7 +112,7 @@ export default function MentorApp() {
       )
       .catch(() =>
         setHealth({
-          mentor: "Signal Mentor",
+          mentor: "Mentorship",
           figure: "Alex Hormozi",
           chunks: 0,
         })
@@ -201,7 +201,7 @@ export default function MentorApp() {
           <button type="button" className="workspace-btn" onClick={() => setSidebarOpen((v) => !v)}>
             <span className="workspace-icon">S</span>
             {sidebarOpen && (
-              <span className="workspace-name">{health?.mentor || "Signal Mentor"}</span>
+              <span className="workspace-name">{health?.mentor || "Mentorship"}</span>
             )}
           </button>
         </div>
