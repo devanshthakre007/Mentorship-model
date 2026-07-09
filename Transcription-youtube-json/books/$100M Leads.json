@@ -1,0 +1,783 @@
+{
+  "document_id": "book_100m_leads",
+  "title": "$100M Leads",
+  "author": "Alex Hormozi",
+  "chapters": [
+    {
+      "chapter_id": "ch_01",
+      "chapter_title": "Section I: Start Here",
+      "summary": "In 'Section I: Start Here', Alex Hormozi outlines the foundational principles of acquiring leads to drive sales and ultimately generate revenue. He emphasizes the importance of having a compelling offer and the necessity of advertising to attract potential customers. Hormozi shares his personal journey of overcoming challenges in business and highlights the skills he developed to successfully generate leads, which he aims to impart to readers through this book.",
+      "sections": [
+        {
+          "section_id": "ch_01_sec_01",
+          "text": "In this section, Hormozi introduces the concept that selling is essential for making money, but many people overlook the foundational steps required to achieve this. He stresses the importance of having a great offer and the need for leads to sell to. Leads are defined as individuals who have a problem that your product can solve and the means to pay for it. Without leads, the path to sales and profit becomes significantly more challenging.",
+          "page_start": 8,
+          "page_end": 9,
+          "quotes": [
+            "\"It’s hard to be poor with leads bangin’ down your door\""
+          ]
+        },
+        {
+          "section_id": "ch_01_sec_02",
+          "text": "Hormozi explains that leads do not appear magically; they must be actively sought out. He emphasizes the role of advertising in making potential customers aware of your products. By effectively advertising, businesses can ensure that more people know about their offerings, leading to increased sales and revenue. He argues that mastering the skill of advertising can provide numerous opportunities for success, even in the face of mistakes.",
+          "page_start": 9,
+          "page_end": 10,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_01_sec_03",
+          "text": "The author shares his personal experiences with advertising and the significant impact it had on his financial success. He discusses his journey from being a gym owner to creating a successful business model that helps others fill their gyms. Hormozi highlights the importance of having a solid offer and the ability to generate leads, which ultimately led to his financial achievements. He reassures readers that the skills he shares in this book are based on practical experience rather than theory.",
+          "page_start": 10,
+          "page_end": 12,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_01_sec_04",
+          "text": "Hormozi concludes this section by reiterating the importance of leads in business success. He shares a brief overview of the structure of the book, which will cover how to acquire leads, the core methods for doing so, and how to leverage others to help generate leads. He encourages readers to embrace the journey of learning how to attract leads and improve their business outcomes.",
+          "page_start": 12,
+          "page_end": 13,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_01_sec_05",
+          "text": "This book shows you how to transform your business into a lead-getting machine. Once you apply its models, you instantly increase lead flow. And, like cash flow, when leads flow, it’s hard not to make money. This book will solve your 'not getting enough leads' problem for good. In a nutshell: I will show you how to get strangers to want to buy your stuff.",
+          "page_start": 26,
+          "page_end": 26,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_01_sec_06",
+          "text": "I give this book and the course that comes with it for free (or at cost) in hopes of earning your trust. I want this book to provide more value than any $1000 course, $30,000 coaching program, or $100,000 degree. Although I could sell these materials that way, I don’t want to. I have a different model. I explain it below.",
+          "page_start": 26,
+          "page_end": 26,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_01_sec_07",
+          "text": "I want to provide value to two types of entrepreneurs. The first is under $1,000,000 per year in profit. My goal is to help you get to $1,000,000 in profit per year (fo’ free) and, in so doing, earn your trust. Try a couple of tactics from this book, get some leads, then try a few more, and get more leads. The more leads you get, the better.",
+          "page_start": 26,
+          "page_end": 27,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_01_sec_08",
+          "text": "My business model is simple: 1) Provide better free products than the marketplace’s paid products. 2) Earn the trust of entrepreneurs who make over $1,000,000 per year in profit. 3) Invest in those entrepreneurs to fast-track their growth. 4) Help everyone else for free, for good.",
+          "page_start": 27,
+          "page_end": 27,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_01_sec_09",
+          "text": "This approach avoids failures and increases the likelihood of success. Win-win. Easy to say, but let me show you how much of a difference our process makes… Within the first 12 months, our average portfolio company 1.8x’s revenue and 3.01x’s profits. And we partner for the long haul, that's just the first 12 months.",
+          "page_start": 28,
+          "page_end": 28,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_01_sec_10",
+          "text": "Acquisition.com’s Mission To make real business accessible to everyone. Businesses solve problems. Businesses make the world better. There are too many problems for any one person to solve. And I can’t cure cancer, end hunger, or solve the world’s energy crisis (for now). But I can provide value to the entrepreneurs who build the businesses that will.",
+          "page_start": 28,
+          "page_end": 29,
+          "quotes": []
+        }
+      ]
+    },
+    {
+      "chapter_id": "ch_02",
+      "chapter_title": "Section II: Get Understanding",
+      "summary": "In this chapter, the author emphasizes the importance of understanding what a lead truly is and how to effectively engage them. The chapter outlines the distinction between mere leads and engaged leads, highlighting the necessity of providing value through lead magnets and offers. It also presents a structured approach to creating effective lead magnets that resonate with potential customers, ultimately driving engagement and sales.",
+      "sections": [
+        {
+          "section_id": "ch_02_sec_01",
+          "text": "In this section, we cover three things to make sure advertising does exactly what we want it to do. First, we talk about what a lead actually is. If we want more of them, then we better be darn well sure we’re talking about the same thing. Second, we learn how to separate leads that make you money from leads that waste your time. Third, I show you the best ways I know to get the leads that make you money to show interest in the stuff you sell.",
+          "page_start": 31,
+          "page_end": 31,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_02_sec_02",
+          "text": "I’ll let you in on a little secret. This book started because somebody asked me what a lead was. You’d think it would be simple, but I couldn’t give a straight answer. It became clear I didn't know as much about leads as I thought. To cut the suspense, a lead is a person you can contact. But what I came to realize was - leads alone aren’t enough. We want engaged leads: people who show interest in the stuff you sell.",
+          "page_start": 32,
+          "page_end": 33,
+          "quotes": [
+            "If you cannot explain something in simple terms, then you don’t understand it."
+          ]
+        },
+        {
+          "section_id": "ch_02_sec_03",
+          "text": "Engaged leads are the true output of advertising. Getting more engaged leads is the point of this book. The next question is: How do we get leads to engage? Offers and lead magnets are crucial in this process. A lead magnet is a complete solution to a narrow problem, typically a lower-cost or free offer that reveals another problem solved by your core offer.",
+          "page_start": 34,
+          "page_end": 35,
+          "quotes": [
+            "I don’t do drugs. I am drugs."
+          ]
+        },
+        {
+          "section_id": "ch_02_sec_04",
+          "text": "The chapter outlines seven steps to creating an effective lead magnet. These include identifying the problem you want to solve, determining how to solve it, and making it easy for leads to consume. The importance of testing names and headlines for your lead magnet is also emphasized, as well as the need to provide significant value to build trust and encourage future purchases.",
+          "page_start": 39,
+          "page_end": 52,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_02_sec_05",
+          "text": "Finally, the chapter discusses the significance of a clear Call To Action (CTA) that tells leads what to do next and provides reasons to act immediately. Scarcity and urgency are highlighted as effective strategies to encourage prompt engagement. By following these principles, businesses can effectively attract and convert leads into customers.",
+          "page_start": 52,
+          "page_end": 53,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_02_sec_06",
+          "text": "The urgency of action is a powerful motivator. When people feel they have limited time to act on a call to action (CTA), they tend to respond more quickly. This principle can be applied to promotions, such as discounts or bonuses that expire after a certain period. For example, a promotion might state, 'Our July 4th promotion ends Monday at midnight, so if you want it, take action now.' This creates a sense of urgency that encourages immediate action.",
+          "page_start": 54,
+          "page_end": 54,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_02_sec_07",
+          "text": "Creating a reason for action can also drive engagement. Fraternities often invent reasons to party, demonstrating that even nonsensical reasons can motivate people to act. Research shows that simply providing a reason, even if it’s not compelling, increases compliance. Therefore, including a reason in your CTA can enhance its effectiveness. For instance, saying 'Because it’s my birthday, and I want you to celebrate with me' can prompt action.",
+          "page_start": 54,
+          "page_end": 55,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_02_sec_08",
+          "text": "To effectively engage leads, it’s crucial to provide a clear and simple CTA, accompanied by a compelling reason. This could involve using scarcity or urgency to enhance the appeal. Even if a lead magnet has a cost associated with it, it can still lower the overall customer acquisition cost by increasing engagement. For example, if a lead magnet costs $25 to deliver but attracts more engaged leads, the overall cost per customer can decrease significantly.",
+          "page_start": 55,
+          "page_end": 56,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_02_sec_09",
+          "text": "A well-crafted lead magnet serves multiple purposes: it engages ideal customers, attracts more interest than a core offer alone, provides value that leads are likely to consume, and increases the likelihood of purchase. The goal is to create a situation where more people show interest, leading to increased revenue while delivering exceptional value. This sets the stage for the next steps in the lead generation process.",
+          "page_start": 56,
+          "page_end": 57,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_02_sec_10",
+          "text": "The next chapter will focus on advertising methods to promote the lead magnet effectively. Understanding the core four advertising methods is essential for reaching both warm and cold audiences. This involves recognizing the difference between one-to-one and one-to-many communication, which can significantly impact how leads are generated and engaged.",
+          "page_start": 57,
+          "page_end": 58,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_02_sec_11",
+          "text": "Warm reach outs should get about one in five contacts to engage. So one hundred warm reach outs should get about twenty replies. Of the twenty who reply, another one in fiveish will take you up on your free offer. So, four people. Of the four who take your free offer now, you should be able to convert one into some sort of paid offer later. Hooray - money. This framework allows you to predict how many customers you get per 100 warm reach outs. In the example, you would get one customer per 100 reach outs. These numbers vary based on the value of your offer and how much they trust you. But, no matter what, with enough volume, you will get a customer. And the more you do it, the better your numbers will get. It just takes effort.",
+          "page_start": 83,
+          "page_end": 84,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_02_sec_12",
+          "text": "You’ll also learn a lot about what engages your audience: what they value and how to make offers to them. This knowledge can make you millions. You get to learn while you earn - score. This process alone can take you to $100,000+ per year with nothing else. Wild, I know. Here’s the money math: This assumes 1% of your list buys a $400 offer using only warm reach outs. 500 reach outs per week = 5 customers per week $400 product → 5 customers per week x $400 each = $2000/wk $2000/wk x 52 weeks = $104,000…bingo.",
+          "page_start": 84,
+          "page_end": 85,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_02_sec_13",
+          "text": "Warm reach outs have two limitations. The first is time. When you're starting out, getting new customers should take the majority of your time. Think four hours per day, minimum. It should be the first thing you do when you get up. And you shouldn’t stop until you achieve your goal. Embrace the work. It will be part of the story you tell one day. The second limiter is the number of people who know you. You’ll eventually 'run out.' Don’t worry though. We can get more. A lot more. Now we add the second of the core four advertising activities: posting free content.",
+          "page_start": 85,
+          "page_end": 86,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_02_sec_14",
+          "text": "No one’s ever complained about getting too much value. I have a core belief I’d like to transfer to you. If someone is making more money than you, they are better at the game of business in some way. Take it as good news. It means you can learn from them. Don’t think they had it easy. Don’t think they had a shortcut. Don’t tell yourself they broke some moral code. Even if it’s true, none of those beliefs serve you. None of those beliefs make you better.",
+          "page_start": 86,
+          "page_end": 87,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_02_sec_15",
+          "text": "Building an audience is the most valuable thing I’ve ever done. I saw Kylie Jenner, Huda Kattan, Connor McGregor, and The Rock become billionaires 'overnight.' My famous friend said a massive audience was crucial to his success. The overwhelming evidence broke my beliefs, so I rewrote them. I now saw the power of having an audience. But, I didn’t know where to start. So, I did what I always do. I paid for knowledge. Buying somebody else’s experience saves the time it would take to figure everything out yourself.",
+          "page_start": 88,
+          "page_end": 89,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_02_sec_16",
+          "text": "Warm reach outs don’t get a lot of engaged leads for the time we invest. If we want to reach ten people, we have to repeat ourselves ten times. Lots of effort. By posting free content, we can say it once and reach all ten. So, posting free content can get a lot more engaged leads for the time we invest. The people who think it’s valuable become part of your warm audience. If they think other people will find it valuable, they share it. And if the people they share it with like it, they become part of your warm audience too.",
+          "page_start": 90,
+          "page_end": 90,
+          "quotes": []
+        }
+      ]
+    },
+    {
+      "chapter_id": "ch_03",
+      "chapter_title": "Section III: Get Leads",
+      "summary": "In this chapter, the author outlines the essential components of creating audience-growing content, emphasizing the importance of hooking, retaining, and rewarding attention. The chapter breaks down the content unit into three parts: the hook, which grabs attention; retention strategies that keep the audience engaged; and the reward that satisfies their expectations. By mastering these elements, content creators can effectively grow their audience and prepare for monetization in future chapters.",
+      "sections": [
+        {
+          "section_id": "ch_03_sec_01",
+          "text": "The chapter begins by discussing the challenges of standing out in a crowded content landscape. It highlights that while a larger audience can lead to more engaged leads, constant innovation is necessary to maintain that engagement. The author introduces the concept of audience-growing content, which consists of three fundamental components: hook, retain, and reward. Understanding these components is crucial before attempting to monetize content.",
+          "page_start": 91,
+          "page_end": 92,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_03_sec_02",
+          "text": "The content unit is defined as the smallest amount of material that can hook, retain, and reward attention. This can be as simple as an image or a meme. The author emphasizes the importance of the hook, which must capture attention and provide a compelling reason for the audience to engage. Effective hooks are crafted by selecting interesting topics, creating engaging headlines, and matching the format to what the audience already enjoys.",
+          "page_start": 92,
+          "page_end": 93,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_03_sec_03",
+          "text": "The author categorizes topics into five types: Far Past, Recent Past, Present, Trending, and Manufactured. Each category offers unique opportunities for content creation. For instance, sharing personal experiences can differentiate content and provide value. The chapter also stresses the importance of crafting headlines that grab attention, using principles derived from successful news headlines to enhance engagement.",
+          "page_start": 93,
+          "page_end": 96,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_03_sec_04",
+          "text": "Once the hook is established, the chapter delves into retention strategies. Curiosity is identified as a powerful driver of retention, with techniques such as embedding questions, using lists, and telling stories to keep the audience engaged. The author explains that effective content must not only hook and retain attention but also deliver on the promised rewards, ensuring that the audience feels satisfied with their engagement.",
+          "page_start": 98,
+          "page_end": 100,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_03_sec_05",
+          "text": "The chapter concludes by discussing the difference between short and long-form content, emphasizing that both can be effective if they successfully link content units together. The author encourages starting small and gradually building up to longer content pieces. Ultimately, the goal is to create valuable content that grows the audience, setting the stage for future monetization strategies.",
+          "page_start": 101,
+          "page_end": 103,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_03_sec_06",
+          "text": "In January 2020, a meeting was called to address the decline in the effectiveness of paid advertising. The team debated various factors that could be contributing to the issue, but it was Leila's question about what had changed that led to a significant realization: the absence of gym content. A survey revealed that 78% of clients had engaged with at least two long-form pieces of content before booking a call, highlighting the importance of free content in nurturing demand.",
+          "page_start": 114,
+          "page_end": 115,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_03_sec_07",
+          "text": "The chapter emphasizes the necessity of creating content relevant to the audience, even if it isn't the primary advertising strategy. It outlines seven lessons learned from content creation, including the shift from 'How to' to 'How I,' the importance of repetition in messaging, and the need to narrow content focus to build authority. The author stresses that free content not only attracts new leads but also retains paying customers by enhancing their perception of value.",
+          "page_start": 115,
+          "page_end": 116,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_03_sec_08",
+          "text": "The author shares insights on how content can serve as tools for sales teams, helping them address common concerns of prospects. Additionally, it discusses the importance of maintaining high standards in content quality, as audiences are more discerning than ever. The chapter also advises against pre-scheduling posts, suggesting that manual posting leads to better engagement due to the immediate feedback loop it creates.",
+          "page_start": 116,
+          "page_end": 117,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_03_sec_09",
+          "text": "To measure success, the author recommends tracking audience growth and engagement metrics monthly. This includes total followers, reach, and the rate of growth. The chapter emphasizes the importance of consistency in posting and adapting based on feedback, illustrating that even slow growth can be significant over time. The author shares personal experiences of building a podcast and the patience required to achieve success.",
+          "page_start": 118,
+          "page_end": 119,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_03_sec_10",
+          "text": "The chapter concludes with actionable steps for readers, encouraging them to start with warm outreach and to post publicly about their successes. It emphasizes the dual approach of combining free content with warm outreach to build a robust lead generation strategy. The author introduces the concept of cold outreach as the next step in the advertising journey, setting the stage for deeper exploration in subsequent sections.",
+          "page_start": 120,
+          "page_end": 122,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_03_sec_11",
+          "text": "In the context of cold outreach, the author reflects on the challenges faced during the COVID-19 pandemic and the necessity of adapting strategies to generate leads. A conversation with a potential hire reveals the effectiveness of cold outreach, leading to the realization that it can be a powerful tool for generating sales. The chapter outlines the importance of building a reliable cold outreach system and the lessons learned from previous attempts.",
+          "page_start": 125,
+          "page_end": 126,
+          "quotes": [
+            "\"Quantity has a quality all of its own\" - Napoleon Bonaparte"
+          ]
+        },
+        {
+          "section_id": "ch_03_sec_12",
+          "text": "Personalization is what gets your foot in the door to get the sale. By finding one to three pieces of information about a prospect, you can complement them and ideally show how it benefited you. People appreciate when you take the time to research them before reaching out, which can significantly increase your chances of engagement. This effort is crucial for personalizing subject lines in emails and the initial messages in chats. Action step: Research each lead before contacting them to create a more familiar opening.",
+          "page_start": 135,
+          "page_end": 135,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_03_sec_13",
+          "text": "Strangers require more incentive to engage, so providing 'big fast value' is essential. Instead of merely piquing their interest, aim to impress them within thirty seconds. This can be achieved by offering a compelling lead magnet or a generous offer. If your initial offer isn't effective, increase its value until it becomes irresistible. Remember, the goal is to demonstrate significant value quickly, which can lead to higher engagement and conversion rates. Action step: Provide the biggest fastest value you can afford with your lead magnet or offer.",
+          "page_start": 136,
+          "page_end": 136,
+          "quotes": [
+            "The goal is to demonstrate big value as fast as possible."
+          ]
+        },
+        {
+          "section_id": "ch_03_sec_14",
+          "text": "To increase your chances of engagement, you need to reach out to more people. This involves automating delivery and distribution of your messages and following up multiple times. Automating delivery allows you to scale your outreach without the need for manual communication. For instance, using pre-recorded messages can save time while still delivering your core message effectively. Action step: Embrace new technology to automate parts of your outreach process.",
+          "page_start": 137,
+          "page_end": 138,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_03_sec_15",
+          "text": "Following up is crucial in outreach. Many people fail to contact prospects multiple times, which can lead to missed opportunities. Just as you would reach out to family multiple times if necessary, the same principle applies to prospects. Use various methods of communication to increase your chances of getting a response. Expect that outreach to strangers may require multiple touchpoints before securing a conversation or sale. Action step: Contact each lead multiple times in multiple ways.",
+          "page_start": 139,
+          "page_end": 141,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_03_sec_16",
+          "text": "After reaching out, revisit your list after a few months. People’s circumstances change, and they may be more receptive to your offer later on. This strategy allows you to maximize your outreach efforts and engage leads who may not have been interested initially. The key is persistence and timing; by following up periodically, you increase the likelihood of catching them when they are ready to engage. Action step: After multiple attempts, wait three to six months and reach out again.",
+          "page_start": 142,
+          "page_end": 142,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_03_sec_17",
+          "text": "Understanding your metrics is vital for assessing the effectiveness of your outreach. Tracking the number of calls, emails, and responses helps you refine your approach and improve your results. For instance, knowing your engagement rates can guide you in adjusting your strategies to achieve better outcomes. The goal is to ensure that your outreach efforts yield a return on investment that justifies the costs involved. Action step: Know the metrics of your sales process like the back of your hand.",
+          "page_start": 143,
+          "page_end": 146,
+          "quotes": []
+        }
+      ]
+    },
+    {
+      "chapter_id": "ch_04",
+      "chapter_title": "Section IV: Get Lead Getters",
+      "summary": "In this chapter, the author discusses the importance of paid advertising and how to effectively create ads that attract leads. By sharing personal experiences and strategies, the author emphasizes the need to target the right audience, craft compelling messages, and utilize various advertising platforms. The chapter outlines a systematic approach to advertising, focusing on narrowing down audiences and maximizing engagement through effective callouts and value propositions.",
+      "sections": [
+        {
+          "section_id": "ch_04_sec_01",
+          "text": "The chapter begins with a personal anecdote about the author's initial foray into paid advertising for a gym. After convincing a gym owner to invest in Facebook ads, the author created a simple yet effective ad that generated significant leads and revenue. This experience laid the foundation for understanding how paid ads can work when executed correctly.",
+          "page_start": 151,
+          "page_end": 152,
+          "quotes": [
+            "Advertising is the only casino where, with enough skill, you become the house."
+          ]
+        },
+        {
+          "section_id": "ch_04_sec_02",
+          "text": "The author explains the mechanics of paid ads, describing them as a way to reach cold audiences quickly. Unlike organic outreach, paid ads guarantee reach but require efficiency to ensure profitability. The chapter emphasizes the importance of targeting the right audience and crafting ads that resonate with them to maximize returns.",
+          "page_start": 153,
+          "page_end": 154,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_04_sec_03",
+          "text": "To create effective ads, the author outlines a four-step process: choosing the right platform, targeting the ideal audience, crafting compelling ad content, and obtaining permission to contact leads. Each step is crucial for ensuring that the ad reaches the right people and generates interest.",
+          "page_start": 155,
+          "page_end": 156,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_04_sec_04",
+          "text": "The chapter delves into the specifics of targeting audiences, highlighting the importance of using lookalike audiences and demographic filters to refine ad reach. The author stresses that specificity in targeting leads to more efficient ads and better engagement, ultimately leading to higher conversion rates.",
+          "page_start": 157,
+          "page_end": 158,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_04_sec_05",
+          "text": "Finally, the author discusses the elements of a successful ad, focusing on the callout, value proposition, and call to action. By understanding what grabs attention and how to present value, advertisers can create compelling messages that resonate with their target audience and drive action.",
+          "page_start": 159,
+          "page_end": 160,
+          "quotes": [
+            "After you’ve written your headline, you’ve spent eighty cents of your advertising dollar."
+          ]
+        },
+        {
+          "section_id": "ch_04_sec_06",
+          "text": "The difference between long ads and short ads lies in the number of angles covered from the copywriting framework. Longer ads can explore more angles, while shorter ads focus on fewer. It's essential to adjust the length based on the platform while keeping the callouts and CTAs consistent. To maximize effectiveness, gather as many advertising angles as possible using the What-Who-When framework. This involves understanding your product's key features, how they enhance the prospect's status, and the consequences of their purchasing decisions.",
+          "page_start": 169,
+          "page_end": 170,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_04_sec_07",
+          "text": "A crucial element of effective advertising is the Call to Action (CTA). Once your ad has piqued interest, it's vital to instruct your audience on the next steps clearly. CTAs should be straightforward and easy to follow, whether it's clicking a button, calling a number, or visiting a website. Many ads fail to provide clear instructions, which can lead to missed opportunities. Additionally, using tactics like urgency and scarcity can enhance the effectiveness of your CTAs.",
+          "page_start": 170,
+          "page_end": 171,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_04_sec_08",
+          "text": "To convert interested prospects into engaged leads, obtaining their contact information is essential. A simple landing page is often the best way to achieve this. The design should align with your ads, ensuring a seamless experience from the ad click to the landing page. It's important to remind prospects of their previous actions and encourage them to take the next step. This approach increases the likelihood of them providing their contact information, thus becoming engaged leads.",
+          "page_start": 171,
+          "page_end": 172,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_04_sec_09",
+          "text": "The process of running paid ads involves understanding the efficiency of your advertising efforts. This chapter outlines three phases of scaling ads: tracking money, losing money, and printing money. Initially, it's crucial to set up tracking to monitor returns accurately. The second phase involves investing in ads, which may lead to losses initially but can yield significant returns if managed correctly. Finally, once ads become profitable, the focus shifts to maximizing ad spend to scale effectively.",
+          "page_start": 174,
+          "page_end": 175,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_04_sec_10",
+          "text": "In the second phase of scaling ads, it's common to experience losses as you test different strategies. However, the key is to identify winning ads and invest more in them. This approach is akin to gambling, where you may lose multiple times before hitting a significant win. It's essential to budget wisely and understand when to shut down underperforming ads while doubling down on successful ones. This strategy allows for sustainable growth in advertising efforts.",
+          "page_start": 175,
+          "page_end": 176,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_04_sec_11",
+          "text": "The final phase of scaling ads is about maximizing profits. Once your ads are generating more revenue than they cost, the focus should be on increasing your budget to acquire more customers. This requires understanding your capacity to handle new customers and adjusting your ad spend accordingly. By reversing your budget based on sales goals, you can effectively scale your advertising efforts and achieve significant growth.",
+          "page_start": 176,
+          "page_end": 177,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_04_sec_12",
+          "text": "The Rule of 100 is a simple yet powerful strategy for generating leads. By committing to 100 primary actions every day for 100 days, you can significantly increase your engaged leads. This approach applies to various core activities such as warm reach outs, content posting, cold reach outs, and paid ads. Each of these activities requires a consistent effort to yield results, and the commitment to this rule can ensure a steady flow of leads.",
+          "page_start": 189,
+          "page_end": 190,
+          "quotes": [
+            "If you do 100 primary actions per day, and you do it for 100 days straight, you will get more engaged leads."
+          ]
+        },
+        {
+          "section_id": "ch_04_sec_13",
+          "text": "Improving your lead generation efforts involves continuous testing and refinement. By identifying constraints in your process—points where leads drop off—you can focus on making small improvements that yield significant results. Testing one change at a time allows you to understand what works and what doesn’t, ensuring that your efforts are directed towards the most impactful areas.",
+          "page_start": 191,
+          "page_end": 192,
+          "quotes": [
+            "Thousands of these tiny tests separate the winners from the beginners."
+          ]
+        },
+        {
+          "section_id": "ch_04_sec_14",
+          "text": "Once you have optimized your existing strategies, the next step is to explore new avenues for lead generation. This involves expanding your reach through new placements, platforms, or core activities. Many business owners mistakenly believe their market is limited, but there are often untapped opportunities available. By thinking creatively about how and where to advertise, you can significantly increase your lead pool.",
+          "page_start": 194,
+          "page_end": 196,
+          "quotes": [
+            "The Size Of The Pie Fallacy."
+          ]
+        },
+        {
+          "section_id": "ch_04_sec_15",
+          "text": "The concept of lead getters is introduced as a way to leverage others to generate leads for you. Lead getters can be customers, employees, agencies, or affiliates who help spread the word about your business. By utilizing these lead getters, you can save time and increase your lead generation efforts exponentially. Understanding how to effectively work with these individuals is crucial for scaling your business.",
+          "page_start": 200,
+          "page_end": 204,
+          "quotes": [
+            "Give me a lever long enough and a fulcrum on which to place it, and I shall move the world."
+          ]
+        },
+        {
+          "section_id": "ch_04_sec_16",
+          "text": "Customer referrals are highlighted as one of the most effective ways to generate leads. Happy customers can become your best advocates, bringing in new business through word of mouth. The chapter emphasizes the importance of delivering exceptional value to customers, which compels them to refer others. Referrals not only cost less but also tend to yield higher lifetime value, making them a vital component of a successful lead generation strategy.",
+          "page_start": 206,
+          "page_end": 210,
+          "quotes": [
+            "The best source of new work, is the work on your desk."
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "ch_05",
+      "chapter_title": "Section IV Conclusion: Get Lead Getters",
+      "summary": "In this chapter, the author emphasizes the importance of generating referrals through exceptional products and effective customer engagement strategies. By focusing on improving product quality and actively seeking referrals, businesses can achieve exponential growth through word of mouth. The chapter outlines specific strategies to enhance customer value, set realistic expectations, and maintain customer loyalty, ultimately leading to increased referrals and business success.",
+      "sections": [
+        {
+          "section_id": "ch_05_sec_01",
+          "text": "The number of engaged leads you get from the core four depends on how much you do them. The inputs to outputs have pretty linear relationships. If you do 100 reach outs you get engaged leads. If you double it, your leads roughly double. If you spend $100 on ads, you get engaged leads. If you double it, your leads roughly double. So no matter how well you advertise, how much you get depends on how much you do. And that’s great. But with word of mouth, we can do even better. With word of mouth, one customer brings two. Two bring four. Four bring eight. And so forth. It’s not linear, it’s exponential.",
+          "page_start": 211,
+          "page_end": 211,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_05_sec_02",
+          "text": "If referrals are greater than churn: you grow without any other advertising (yay!). If referrals are equal to churn: you need other advertising to grow your business (meh). If referrals are less than churn: you’ve got to advertise to break even (boo - most folks). This gets nutty when you look at percentages. If the percentage of referrals every month is bigger than the percentage of customers who leave, your business compounds every month. You’d have to spend that much more money on ads, do that many more reach outs, or post that much more content just to maintain that growth.",
+          "page_start": 212,
+          "page_end": 212,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_05_sec_03",
+          "text": "Most businesses don’t get referrals for two reasons. First, their product isn’t as good as they think it is. Second, they don’t ask for them. If your product were exceptional, people would already know about it and you’d have more business than you could handle. So if you sell direct to consumers and they are not bringing you more customers, your product has room to improve. Price is what you charge. Value is what they get. The difference between price and value is goodwill.",
+          "page_start": 213,
+          "page_end": 214,
+          "quotes": [
+            "“Everyone loves our stuff, we just need to get the word out!”"
+          ]
+        },
+        {
+          "section_id": "ch_05_sec_04",
+          "text": "There are six ways I get referrals by giving more value. 1. Call Outs → Sell Better Customers. 2. Dream Outcome → Set Better Expectations. 3. Increase Perceived Likelihood of Achievement → Get More People Better Results. 4. Decrease Time Delay → Get Faster Results. 5. Decrease Effort and Sacrifice → Keep Making Your Stuff Better. 6. Call to Action → Tell Them What To Buy Next. We want to sell better customers because they get the most value from our products.",
+          "page_start": 215,
+          "page_end": 215,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_05_sec_05",
+          "text": "The fastest, easiest, and cheapest way to make your product remarkable - make it better than they expect. Customer expectations are fickle. That’s why we set the expectations for them. And if we set those expectations, then we can exceed them. Action Step: Slowly lower the promises you make when making offers. Keep lowering them until your close rates lower. At that point, stop. This maximizes how many customers you get and the goodwill you build with them.",
+          "page_start": 216,
+          "page_end": 217,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_05_sec_06",
+          "text": "Faster wins increase their perception of speed, increase the likelihood they’ll stick, and increase how much they trust you. To make wins feel faster, we give them wins more often. Let’s imagine you have a product that takes a week to deliver. The customer can get one win at the end of that week or win every day with daily progress updates. Here’s five ways I make wins happen faster in the real world: 1. Deliver small things at shorter intervals. 2. Share progress updates as frequently as possible. 3. Force a good impression within the first forty-eight hours after they buy. 4. Always inform customers about the next steps. 5. Deliver early, never late.",
+          "page_start": 218,
+          "page_end": 219,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_05_sec_07",
+          "text": "If the customer does less stuff they hate to benefit from your product, you’ve made it better. If the customer gives up fewer things they love to benefit from your product, you’ve made it better. Here’s my process to keep making my stuff better: 1. Use customer service data to find common problems. 2. Figure out your fix. 3. Use feedback to improve your product. 4. Test the new version with a small group. 5. Measure feedback and repeat the process.",
+          "page_start": 220,
+          "page_end": 220,
+          "quotes": []
+        }
+      ]
+    },
+    {
+      "chapter_id": "ch_06",
+      "chapter_title": "Section V: Get Started",
+      "summary": "In this chapter, the focus is on the importance of customer retention and referrals in business growth. It emphasizes the need to continually sell to existing customers and to actively ask for referrals, using proven strategies that have worked for successful companies. The chapter concludes with actionable steps for implementing referral programs and highlights the value of building goodwill with customers to foster long-term relationships and increase referrals.",
+      "sections": [
+        {
+          "section_id": "ch_06_sec_01",
+          "text": "The chapter begins by stressing the importance of a call to action, urging businesses to tell customers what to buy next. It highlights that satisfied customers are likely to return for more purchases, which can lead to increased referrals. The author shares an example from a weight loss company, illustrating how customers who initially did not refer others became more likely to do so after making additional purchases. The key takeaway is to treat every customer interaction as a new opportunity to sell and to remind them of the value they can gain from further purchases.",
+          "page_start": 221,
+          "page_end": 222,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_06_sec_02",
+          "text": "The chapter introduces a thought experiment to consolidate the six steps of customer engagement into a single question: how would you treat your last remaining customer? This exercise encourages businesses to think creatively about how to provide exceptional value and generate referrals. The author emphasizes that asking for referrals is crucial, as many businesses fail to do so. By treating referral requests as offers, businesses can effectively communicate the value of referrals to their customers.",
+          "page_start": 222,
+          "page_end": 223,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_06_sec_03",
+          "text": "The author presents two successful case studies: Dropbox and PayPal, both of which implemented referral programs that incentivized customers to refer friends. These examples demonstrate how effective referral strategies can lead to significant business growth. The chapter outlines seven effective ways to ask for referrals, including offering one-sided and two-sided referral benefits, asking for referrals at the point of sale, and creating referral events. Each method is designed to maximize customer engagement and encourage referrals.",
+          "page_start": 223,
+          "page_end": 226,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_06_sec_04",
+          "text": "The chapter continues by discussing the importance of creativity in designing referral programs. The author suggests combining various strategies to create compelling offers that encourage customers to refer others. For instance, offering gift cards for referrals can enhance the perceived value of the referral process. The conclusion emphasizes that referrals should be viewed as a fundamental aspect of business operations, not just a marketing tactic. Building goodwill and providing value are essential for fostering a culture of referrals.",
+          "page_start": 226,
+          "page_end": 228,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_06_sec_05",
+          "text": "Finally, the chapter concludes with actionable items for businesses to implement. It encourages readers to analyze their referral and churn percentages, apply the six steps to build goodwill, and utilize the seven methods for asking for referrals. The author sets the stage for the next chapter, which will focus on scaling a team and the importance of employees in driving business growth.",
+          "page_start": 228,
+          "page_end": 230,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_06_sec_06",
+          "text": "Whenever there is a major dip from normal performance, retrain the team. They stopped doing an important step in the process (often because they didn’t know it was important). Once you figure out the step, reward people for following it going forward. To calculate returns from lead-getting employees, we compare how much money we spend on payroll to how much money the engaged leads they get bring in. For example, if we spend $100,000 on payroll and generate 1,000 leads, our cost per engaged lead is $100. If one out of ten engaged leads becomes a customer, our Customer Acquisition Cost (CAC) is $1,000. If each customer has a Lifetime Gross Profit (LTGP) of $4,000, then we have an LTGP to CAC ratio of 4:1.",
+          "page_start": 240,
+          "page_end": 241,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_06_sec_07",
+          "text": "If your CAC is more than three times the industry average, you have either a sales problem or an advertising problem. To diagnose this, ask whether your engaged leads have the problem you solve and the money to spend. If they don’t, that’s an advertising problem. If they do, but aren’t buying, it’s a sales problem. Understanding these dynamics helps you identify which employees to focus on. Ultimately, you need to figure out all your costs of acquiring a customer, ensuring they are at least one-third of the profit you make over their lifetime.",
+          "page_start": 241,
+          "page_end": 242,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_06_sec_08",
+          "text": "The goal of this chapter is to shift your perspective. It's your job to advertise and sell the vision of your company, both publicly and privately. Anyone can be taught to do ground-level jobs for any business, including advertising. It’s not about brains; it’s about guts. While some may be born geniuses, nobody is born with an iron will. This skill can be learned, and as an entrepreneur, you can pass on your experiences as lessons to others. In the realm of low-level jobs, there will always be a surplus of labor, so focus on training and retaining those who show promise.",
+          "page_start": 242,
+          "page_end": 243,
+          "quotes": [
+            "It doesn’t take a genius to advertise."
+          ]
+        },
+        {
+          "section_id": "ch_06_sec_09",
+          "text": "In the land of overflowing leads, employees are among the most powerful allies. We discussed how they contribute to your wealth, how to recruit them, and how to keep them engaged in generating leads. Once you establish a system for getting people who can generate leads, the next step is to explore the potential of agencies. Agencies can provide shortcuts in your advertising journey, and I’ve learned how to create mutually beneficial relationships with them.",
+          "page_start": 243,
+          "page_end": 244,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_06_sec_10",
+          "text": "I wasn’t a tech guy; I was a fitness guy who learned marketing tricks while building my gyms. When I faced challenges with advertising, I turned to agencies for help. Initially, I was hesitant due to the high costs and the fear of dependency. However, I realized that I could negotiate terms that allowed me to learn while they managed my ads. This led to a transformative experience where I learned how to run paid ads effectively, ultimately becoming proficient in the process.",
+          "page_start": 244,
+          "page_end": 245,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_06_sec_11",
+          "text": "Agencies are lead-getting service businesses that can help you with paid ads, outreach, or content distribution. They promise faster and more cost-efficient results than you could achieve on your own. However, my experiences with multiple agencies taught me that the key to success lies in using them the right way. This chapter outlines how to effectively engage with agencies, including hiring them versus doing it yourself, and how to pick the right agency for your needs.",
+          "page_start": 245,
+          "page_end": 246,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_06_sec_12",
+          "text": "In this section, we explore the importance of identifying potential affiliates who already have access to your target leads. By understanding the businesses that hold your leads, you can effectively direct your advertising efforts. The process is straightforward: create a sheet with relevant questions and categories, and reach out to your customers for insights. The goal is to compile a lead list of high-potential affiliates, setting the stage for future collaboration.",
+          "page_start": 261,
+          "page_end": 261,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_06_sec_13",
+          "text": "Once you have identified potential affiliates, the next step is to make them an enticing offer. This involves crafting an affiliate offer that highlights the value you provide and encourages them to take action. Affiliates are motivated by the prospect of earning money, so your offer should clearly communicate how they can benefit from partnering with you. Effective callouts can target both the affiliate business owners and their customers, emphasizing the results and products that will resonate with them.",
+          "page_start": 261,
+          "page_end": 262,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_06_sec_14",
+          "text": "To convert potential affiliates into actual partners, it's crucial to qualify them by ensuring they understand and agree to your terms. This can be achieved by encouraging them to invest in your product, either through time or money. By making them customers and experts, you increase their commitment and likelihood of success. This section outlines two effective strategies: having affiliates purchase and use your product, and providing them with training and certification to enhance their expertise.",
+          "page_start": 263,
+          "page_end": 264,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_06_sec_15",
+          "text": "The next step involves determining how to compensate your affiliates. Keeping them engaged requires a well-structured payment system that rewards them for their efforts. This section discusses the importance of defining what affiliates will be paid for, such as acquiring new customers or generating repeat business. Additionally, it suggests establishing a tiered payout structure to incentivize performance and maintain motivation among affiliates.",
+          "page_start": 265,
+          "page_end": 266,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_06_sec_16",
+          "text": "Launching your affiliate program effectively is key to getting affiliates to start advertising your products. This section introduces the whisper-tease-shout method for product launches, emphasizing the importance of building anticipation and excitement among affiliates and their audiences. By providing affiliates with the necessary tools and support, you can ensure a successful launch that generates leads and sales for both parties.",
+          "page_start": 267,
+          "page_end": 271,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_06_sec_17",
+          "text": "To maintain ongoing engagement with your affiliates, it's essential to integrate your product into their offerings. This section outlines three strategies for doing so, ranging from giving away lead magnets with their purchases to selling your core offer directly. By making your product a valuable addition to their business, you create a win-win situation that encourages affiliates to continue promoting your brand.",
+          "page_start": 272,
+          "page_end": 275,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_06_sec_18",
+          "text": "In June 2017, just three months after a significant setback, we made a pivotal decision to switch Gym Launch to a licensing model. This change was marked by an invitation to a private event for entrepreneurs earning eight figures and up. Despite not being at that level ourselves, I felt compelled to attend, believing that the value of the experience outweighed the cost. The event was a gathering of successful figures in the advertising world, and I felt out of my league among them. However, my goal was clear: to add value to others and learn as much as possible.",
+          "page_start": 284,
+          "page_end": 285,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_06_sec_19",
+          "text": "The first speaker at the event was a successful entrepreneur who casually mentioned his monthly revenue of $3 million. His presentation was filled with complex jargon and impressive statistics that left me feeling inadequate. However, during the Q&A session, one question stood out: 'What courses are you taking to learn all this?' His response was enlightening: he emphasized the importance of learning through action and experimentation, suggesting that I allocate a percentage of my revenue to test new ideas without expecting immediate returns. This advice shifted my perspective on failure and experimentation.",
+          "page_start": 285,
+          "page_end": 286,
+          "quotes": [
+            "If he can do this, so can I."
+          ]
+        },
+        {
+          "section_id": "ch_06_sec_20",
+          "text": "Inspired by this new mindset, I decided to triple my advertising budget. This bold move paid off, as our revenue skyrocketed from $400,000 in June to $780,000 in July. We continued to test various strategies, including different audiences and follow-up methods, which ultimately led us to surpass $2.5 million in monthly revenue. The key takeaway was to keep testing until something worked, and then to double down on that success. This approach not only unlocked our business potential but also helped me overcome my fears of failure.",
+          "page_start": 286,
+          "page_end": 287,
+          "quotes": [
+            "You either win or you learn."
+          ]
+        },
+        {
+          "section_id": "ch_06_sec_21",
+          "text": "The chapter outlines a roadmap for scaling from initial leads to a $100 million leads machine. It emphasizes the importance of understanding the phases of advertising and the actions required at each level. Starting from personal outreach to hiring employees and expanding advertising methods, the journey involves consistent effort and learning. The ultimate goal is to create a self-sustaining system where advertising works seamlessly across multiple platforms and methods, leading to exponential growth.",
+          "page_start": 295,
+          "page_end": 296,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_06_sec_22",
+          "text": "To summarize the key points, the chapter presents a one-page advertising checklist that simplifies the process of acquiring engaged leads. It encourages readers to commit to daily advertising actions, whether through the Rule of 100 or the Open to Goal method. The focus is on taking massive action and continuously testing until the desired results are achieved. The final message is clear: success in advertising requires persistence, volume, and a willingness to learn from failures.",
+          "page_start": 293,
+          "page_end": 294,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_06_sec_23",
+          "text": "The point of the game is simple: Roll green as many times as you can. The rules of the game are as follows: You can’t see how many sides you have. You can only see if you roll red or green. If you roll green–One of your red sides turns green, and you get to roll again. If you roll red–Nothing happens, and you get to roll again. The game ends when you stop rolling. And if you stop rolling, you lose.",
+          "page_start": 303,
+          "page_end": 303,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_06_sec_24",
+          "text": "What do you do? You roll. When you roll red, you pick up the die and roll again. When others roll green, you pick up your die and roll again. When you roll green, you pick up the die and roll again. You keep telling yourself one thing. 'The more I roll, the more greens I get.' At first, you roll green once in a while. But as more red sides turn green, the greens happen more. With enough rolls, hitting green becomes the rule rather than the exception.",
+          "page_start": 303,
+          "page_end": 304,
+          "quotes": [
+            "The more I roll, the more greens I get."
+          ]
+        },
+        {
+          "section_id": "ch_06_sec_25",
+          "text": "What does your friend do? He rolls a few times and hits red each time. He sees you roll a green and complains that you must have a die with fewer sides. He reasons, it’s the only way you could have rolled green before him. And although you did, you also rolled many more times. So which is it? In either case, he rolls a few more times in frustration and hits a green. But then he complains about how long it took. He’s spent more time watching you and complaining than actually playing.",
+          "page_start": 304,
+          "page_end": 304,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_06_sec_26",
+          "text": "Meanwhile, you’ve hit your green streak. It’s so much easier for you, he tells himself. You get greens every time! This game is rigged, so what’s the point? He quits. So who got the die with 20 sides? Who got the die with 200 sides? If you get the game then you see, once you roll enough times, the die you’re given doesn’t matter. Die with fewer sides might roll green sooner. Die with more sides might roll green later. But, a die with a green side always has a chance of rolling green… if you roll it.",
+          "page_start": 304,
+          "page_end": 305,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_06_sec_27",
+          "text": "Every die hits its green streak when rolled enough times. All of us get a many-sided die. And looking at the other players, you have no idea if it’s their 100th roll or their 100,000th. You don't know how 'good' other players are when they start, you can only see how well they do now. But, if you understand the game, you also know it doesn’t matter. A few begin playing early. Others begin much later. The rest sit on the sidelines complaining about how lucky the players are.",
+          "page_start": 305,
+          "page_end": 305,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_06_sec_28",
+          "text": "Learning to advertise is a lot like the game of the many sided die. You do not know if it will work until you try. And when you start advertising, you will probably hit red on your first rolls. But if you try enough times you will hit green. And when it works, you have a better chance of getting it to work again. The more you do it, the easier it gets. You begin to understand the game. No matter how many players there are or the number of sides on the die you’re given, you start to see the only two guarantees: 1) The more times you roll, the better you get. 2) If you quit, you lose.",
+          "page_start": 305,
+          "page_end": 306,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_06_sec_29",
+          "text": "So here’s my final promise: You cannot lose if you do not quit. Free Goodies: Calls To Action If it’s free, it’s for me! I’m gonna give you a bunch of free stuff in a second - so stay tuned. Dr. Kashey (my editor) and I spent over 3,500 hours on this book. We wrote 650+ pages and 19 drafts with varying frames, themes, and points of focus. But ultimately, the changes left only the most distilled ‘need to knows’ inside.",
+          "page_start": 306,
+          "page_end": 307,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_06_sec_30",
+          "text": "When I look back on my life these books will be among the things I am most proud of. I wouldn’t be able to write as fervently if I didn’t think people would read it. And as much as I strive to be the man who would work as hard if nobody cared, I am not there yet. Your support and positivity make a difference for me. So thank you from the bottom of my heart for allowing me to do the work I find meaningful. I am forever grateful.",
+          "page_start": 307,
+          "page_end": 307,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_06_sec_31",
+          "text": "If you are new to #mozination, welcome. We believe in big ambitions, and matching our ambitions with giving and patience. And I have a personal goal in that spirit of giving: to die with nothing left to give. So if you’re still with me, thank you. I want to provide some more goodies.",
+          "page_start": 307,
+          "page_end": 308,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_06_sec_32",
+          "text": "If you’re struggling to figure out who to sell to, I released a chapter called “Your First Avatar” between this book and the last. Think of it like a ‘single’ from a music album. You can get it for free at Acquisition.com/avatar. Just pop in your email and we’ll send it over. If you’re struggling to figure out what to sell, you can go to Amazon or wherever you buy books and search “Alex Hormozi” and $100M Offers. It should get you on the right path.",
+          "page_start": 308,
+          "page_end": 308,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_06_sec_33",
+          "text": "If you’re struggling with getting people to buy, my next book will be on persuasion and sales. It may or may not be out by the time you read this. It’ll either be called $100M Sales or Persuasion. I haven’t decided yet. But if you search my name you can look for any other books that may be out by the time you read this. If you want a job at Acquisition.com or in one of our portfolio companies - we love hiring from #mozination.",
+          "page_start": 308,
+          "page_end": 309,
+          "quotes": []
+        },
+        {
+          "section_id": "ch_06_sec_34",
+          "text": "And last, thank you again. Please be one of those givers and share this with other entrepreneurs by leaving a review. It would mean the world to me. I’m sending you business building vibes from my desk. I spend a lot of time there, so it’s a lot of vibes. May your desire be greater than your obstacles. Hope to meet you and your company soon. Ad astra.",
+          "page_start": 309,
+          "page_end": 309,
+          "quotes": []
+        }
+      ]
+    }
+  ]
+}

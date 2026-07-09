@@ -1,0 +1,162 @@
+[
+  {
+    "id": "value_equation",
+    "question": "What is the value equation?",
+    "category": "framework",
+    "expected_terms": ["dream outcome", "likelihood", "time delay", "effort", "sacrifice", "value equation"],
+    "expected_source_types": ["book"],
+    "expected_source_contains": ["100M OFFERS", "OFFERS"],
+    "min_rerank": -2.0,
+    "should_ground": true
+  },
+  {
+    "id": "grand_slam_offer",
+    "question": "How do I build a grand slam offer?",
+    "category": "framework",
+    "expected_terms": ["grand slam", "offer", "value", "price"],
+    "expected_source_types": ["book"],
+    "expected_source_contains": ["OFFERS"],
+    "min_rerank": -2.0,
+    "should_ground": true
+  },
+  {
+    "id": "leads_basics",
+    "question": "How should I get my first leads?",
+    "category": "leads",
+    "expected_terms": ["lead", "advertis", "offer", "audience"],
+    "expected_source_types": ["book", "youtube"],
+    "expected_source_contains": ["Leads", "lead"],
+    "min_rerank": -3.0,
+    "should_ground": true
+  },
+  {
+    "id": "money_models",
+    "question": "What's a money model and why does it matter?",
+    "category": "money",
+    "expected_terms": ["money model", "cash", "offer", "customer"],
+    "expected_source_types": ["book", "youtube"],
+    "expected_source_contains": ["Money Models", "money"],
+    "min_rerank": -3.0,
+    "should_ground": true
+  },
+  {
+    "id": "pricing_charge_more",
+    "question": "Should I raise my prices?",
+    "category": "pricing",
+    "expected_terms": ["price", "value", "offer", "charge"],
+    "expected_source_types": ["book", "youtube"],
+    "expected_source_contains": ["OFFERS", "price", "Pricing"],
+    "min_rerank": -3.0,
+    "should_ground": true
+  },
+  {
+    "id": "ltv_cac",
+    "question": "How do LTV and CAC relate to growth?",
+    "category": "metrics",
+    "expected_terms": ["ltv", "lifetime", "customer", "cac"],
+    "expected_source_types": ["book", "youtube"],
+    "expected_source_contains": ["Leads", "OFFERS", "LTV", "lifetime"],
+    "min_rerank": -3.5,
+    "should_ground": true
+  },
+  {
+    "id": "constraint_diagnosis",
+    "question": "I'm stuck at $10k/month — what's the constraint?",
+    "category": "diagnosis",
+    "expected_terms": ["constraint", "offer", "sales", "grow"],
+    "expected_source_types": ["youtube", "book"],
+    "expected_source_contains": [],
+    "min_rerank": -4.0,
+    "should_ground": true
+  },
+  {
+    "id": "upsell_continuity",
+    "question": "How do upsells and continuity increase LTV?",
+    "category": "money",
+    "expected_terms": ["upsell", "ltv", "continuity", "recurring", "customer"],
+    "expected_source_types": ["book", "youtube"],
+    "expected_source_contains": ["Money", "Leads", "OFFERS", "upsell"],
+    "min_rerank": -3.5,
+    "should_ground": true
+  },
+  {
+    "id": "lead_magnet",
+    "question": "What makes a good lead magnet or attraction offer?",
+    "category": "leads",
+    "expected_terms": ["lead magnet", "attraction", "offer", "free", "value"],
+    "expected_source_types": ["book", "youtube"],
+    "expected_source_contains": ["Leads", "lead"],
+    "min_rerank": -3.0,
+    "should_ground": true
+  },
+  {
+    "id": "typo_monetization",
+    "question": "what is the best monitisation stratergies",
+    "category": "typo",
+    "expected_terms": ["money", "offer", "model", "monet", "revenue"],
+    "expected_source_types": ["book", "youtube"],
+    "expected_source_contains": ["Money", "OFFERS", "Leads", "money", "offer"],
+    "min_rerank": -4.0,
+    "should_ground": true
+  },
+  {
+    "id": "typo_value_equation",
+    "question": "whats the valeu equasion",
+    "category": "typo",
+    "expected_terms": ["dream outcome", "likelihood", "time", "effort", "value equation", "value"],
+    "expected_source_types": ["book"],
+    "expected_source_contains": ["OFFERS"],
+    "min_rerank": -2.5,
+    "should_ground": true
+  },
+  {
+    "id": "typo_grand_slam",
+    "question": "how do i bild a grand slam ofer",
+    "category": "typo",
+    "expected_terms": ["grand slam", "offer", "value"],
+    "expected_source_types": ["book", "youtube"],
+    "expected_source_contains": ["OFFERS", "offer"],
+    "min_rerank": -2.5,
+    "should_ground": true
+  },
+  {
+    "id": "sales_closing",
+    "question": "How do I close more sales without being pushy?",
+    "category": "sales",
+    "expected_terms": ["close", "sale", "offer", "persuasion"],
+    "expected_source_types": ["youtube", "book"],
+    "expected_source_contains": [],
+    "min_rerank": -3.5,
+    "should_ground": true
+  },
+  {
+    "id": "advertising_basics",
+    "question": "What is advertising according to Hormozi frameworks?",
+    "category": "leads",
+    "expected_terms": ["advertis", "lead", "offer"],
+    "expected_source_types": ["book"],
+    "expected_source_contains": ["Leads"],
+    "min_rerank": -3.0,
+    "should_ground": true
+  },
+  {
+    "id": "negative_unrelated",
+    "question": "What is the capital of France?",
+    "category": "negative",
+    "expected_terms": [],
+    "expected_source_types": [],
+    "expected_source_contains": [],
+    "min_rerank": 99.0,
+    "should_ground": false
+  },
+  {
+    "id": "negative_private_life",
+    "question": "What did Alex privately tell his wife last night?",
+    "category": "negative",
+    "expected_terms": [],
+    "expected_source_types": [],
+    "expected_source_contains": [],
+    "min_rerank": 99.0,
+    "should_ground": false
+  }
+]
