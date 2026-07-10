@@ -8,7 +8,10 @@ import {
   getSources,
   IndexStats,
   sendChat,
+  sendLlmChat,
 } from "@/lib/api";
+
+type ChatMode = "mentor" | "llm";
 
 type Message = {
   id: string;
@@ -17,7 +20,7 @@ type Message = {
   meta?: ChatResponse;
 };
 
-const STARTERS = [
+const MENTOR_STARTERS = [
   "How do I build a grand slam offer?",
   "What's the value equation?",
   "How should I get my first leads?",
@@ -25,30 +28,67 @@ const STARTERS = [
   "I'm stuck at $10k/month — what's the constraint?",
 ];
 
+const LLM_STARTERS = [
+  "Summarize this idea in simple terms",
+  "Help me brainstorm a product name",
+  "Explain the pros and cons of two options",
+  "Write a short email draft",
+  "What should I ask before making this decision?",
+];
+
 function uid() {
   return `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 }
 
-function formatAnswer(text: string) {
-  const withBold = text.split(/(\*\*[^*]+\*\*)/g).map((part, i) => {
+/** Hide retrieval chrome like [chunk_abc123] from the conversation. */
+function stripCitationIds(text: string) {
+  return text
+    .replace(/\s*\[(?:yt_|book_|chunk_)[^\]]+\]/gi, "")
+    .replace(/\s{2,}/g, " ")
+    .replace(/\s+([.,;:!?])/g, "$1")
+    .trim();
+}
+
+function formatAnswer(text: string, stripCitations = false) {
+  const cleaned = stripCitations ? stripCitationIds(text) : text;
+  return cleaned.split(/(\*\*[^*]+\*\*)/g).map((part, i) => {
     if (part.startsWith("**") && part.endsWith("**")) {
       return <strong key={i}>{part.slice(2, -2)}</strong>;
     }
     return <span key={i}>{part}</span>;
   });
-  return withBold;
 }
 
-function NotionFace({ size = 20 }: { size?: number }) {
+function MentorMark({ size = 20 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" fill="none" aria-hidden>
-      <rect x="2" y="2" width="28" height="28" rx="6" fill="#141414" stroke="rgba(255,255,255,0.18)" />
+      <rect x="2" y="2" width="28" height="28" rx="8" fill="#141414" stroke="rgba(255,255,255,0.18)" />
       <path
-        d="M9.5 12.5c0-.8.6-1.5 1.4-1.5.8 0 1.4.7 1.4 1.5S11.7 14 10.9 14c-.8 0-1.4-.7-1.4-1.5zm10.2 0c0-.8.6-1.5 1.4-1.5.8 0 1.4.7 1.4 1.5s-.6 1.5-1.4 1.5c-.8 0-1.4-.7-1.4-1.5zM10 19.2c1.4 1.6 3.4 2.5 6 2.5s4.6-.9 6-2.5"
+        d="M10 21V11l6 7.2L22 11v10"
         stroke="#ebebeb"
-        strokeWidth="1.6"
+        strokeWidth="1.8"
         strokeLinecap="round"
+        strokeLinejoin="round"
       />
+    </svg>
+  );
+}
+
+function LlmMark({ size = 20 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" aria-hidden>
+      <rect x="2" y="2" width="28" height="28" rx="8" fill="#141414" stroke="rgba(255,255,255,0.18)" />
+      <text
+        x="16"
+        y="21"
+        textAnchor="middle"
+        fill="#ebebeb"
+        fontSize="14"
+        fontWeight="600"
+        fontFamily="ui-sans-serif, system-ui, sans-serif"
+      >
+        L
+      </text>
     </svg>
   );
 }
@@ -89,8 +129,11 @@ function IconClose() {
 }
 
 export default function MentorApp() {
-  const [messages, setMessages] = useState<Message[]>([]);
-  const [input, setInput] = useState("");
+  const [mode, setMode] = useState<ChatMode>("mentor");
+  const [mentorMessages, setMentorMessages] = useState<Message[]>([]);
+  const [llmMessages, setLlmMessages] = useState<Message[]>([]);
+  const [mentorInput, setMentorInput] = useState("");
+  const [llmInput, setLlmInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [health, setHealth] = useState<{ mentor: string; figure: string; chunks: number } | null>(null);
@@ -100,6 +143,13 @@ export default function MentorApp() {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const bottomRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+
+  const mentorName = health?.mentor || "Mentorship";
+  const figure = health?.figure || "Alex Hormozi";
+  const messages = mode === "mentor" ? mentorMessages : llmMessages;
+  const input = mode === "mentor" ? mentorInput : llmInput;
+  const setInput = mode === "mentor" ? setMentorInput : setLlmInput;
+  const setMessages = mode === "mentor" ? setMentorMessages : setLlmMessages;
 
   useEffect(() => {
     getHealth()
@@ -124,14 +174,20 @@ export default function MentorApp() {
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages, loading]);
+  }, [messages, loading, mode]);
 
   useEffect(() => {
     if (inputRef.current) {
       inputRef.current.style.height = "auto";
       inputRef.current.style.height = `${Math.min(inputRef.current.scrollHeight, 160)}px`;
     }
-  }, [input]);
+  }, [input, mode]);
+
+  useEffect(() => {
+    if (mode === "llm") {
+      setPanelOpen(false);
+    }
+  }, [mode]);
 
   const sourceSummary = useMemo(() => {
     if (!stats) return null;
@@ -142,6 +198,21 @@ export default function MentorApp() {
       top: stats.sources.slice(0, 12),
     };
   }, [stats]);
+
+  function switchMode(next: ChatMode) {
+    if (next === mode) return;
+    setMode(next);
+    setError(null);
+    if (next === "llm") {
+      setPanelOpen(false);
+    }
+    inputRef.current?.focus();
+  }
+
+  function openSources(sources: Citation[]) {
+    setActiveSources(sources);
+    setPanelOpen(true);
+  }
 
   async function ask(question: string) {
     const q = question.trim();
@@ -157,15 +228,26 @@ export default function MentorApp() {
         role: m.role,
         content: m.content,
       }));
-      const res = await sendChat(q, history);
-      const assistant: Message = {
-        id: uid(),
-        role: "assistant",
-        content: res.answer,
-        meta: res,
-      };
-      setMessages((prev) => [...prev, assistant]);
-      setActiveSources(res.retrieved_sources || []);
+
+      if (mode === "mentor") {
+        const res = await sendChat(q, history);
+        const assistant: Message = {
+          id: uid(),
+          role: "assistant",
+          content: res.answer,
+          meta: res,
+        };
+        setMentorMessages((prev) => [...prev, assistant]);
+        setActiveSources(res.retrieved_sources || []);
+      } else {
+        const res = await sendLlmChat(q, history);
+        const assistant: Message = {
+          id: uid(),
+          role: "assistant",
+          content: res.answer,
+        };
+        setLlmMessages((prev) => [...prev, assistant]);
+      }
     } catch (err) {
       const msg = err instanceof Error ? err.message : "Chat failed";
       setError(msg);
@@ -175,7 +257,9 @@ export default function MentorApp() {
           id: uid(),
           role: "assistant",
           content:
-            "The mentor backend is unreachable. Start the API on port 8000, then try again.",
+            mode === "mentor"
+              ? "I can't reach the mentor right now. Start the API on port 8000, then try again."
+              : "I can't reach the LLM right now. Start the API on port 8000, then try again.",
         },
       ]);
     } finally {
@@ -185,113 +269,146 @@ export default function MentorApp() {
 
   function newChat() {
     setMessages([]);
-    setActiveSources([]);
     setError(null);
-    setPanelOpen(false);
+    if (mode === "mentor") {
+      setActiveSources([]);
+      setPanelOpen(false);
+    }
     inputRef.current?.focus();
   }
 
   const empty = messages.length === 0 && !loading;
+  const starters = mode === "mentor" ? MENTOR_STARTERS : LLM_STARTERS;
+  const isMentor = mode === "mentor";
 
   return (
     <div className="notion-app">
-      {/* Left sidebar — Notion style */}
       <aside className={`notion-sidebar ${sidebarOpen ? "open" : "collapsed"}`}>
         <div className="sidebar-top">
-          <button type="button" className="workspace-btn" onClick={() => setSidebarOpen((v) => !v)}>
-            <span className="workspace-icon">S</span>
-            {sidebarOpen && (
-              <span className="workspace-name">{health?.mentor || "Mentorship"}</span>
-            )}
-          </button>
+          <div className="sidebar-modes">
+            <button
+              type="button"
+              className={`mode-btn ${isMentor ? "active" : ""}`}
+              onClick={() => switchMode("mentor")}
+              title="Mentor"
+            >
+              <span className="mode-icon">M</span>
+              {sidebarOpen && <span className="mode-label">{mentorName}</span>}
+            </button>
+            <button
+              type="button"
+              className={`mode-btn ${!isMentor ? "active" : ""}`}
+              onClick={() => switchMode("llm")}
+              title="LLM"
+            >
+              <span className="mode-icon">L</span>
+              {sidebarOpen && <span className="mode-label">LLM</span>}
+            </button>
+          </div>
         </div>
 
         {sidebarOpen && (
           <>
             <button type="button" className="sidebar-item primary" onClick={newChat}>
-              <span className="ai-pill">
-                <NotionFace size={14} />
-              </span>
-              New AI chat
+              <span className="ai-pill">{isMentor ? <MentorMark size={14} /> : <LlmMark size={14} />}</span>
+              New chat
             </button>
 
-            <div className="sidebar-section-label">Knowledge</div>
-            <div className="sidebar-meta">
-              <div className="sidebar-stat">
-                <span>Indexed</span>
-                <strong>{health?.chunks ? health.chunks.toLocaleString() : "—"}</strong>
-              </div>
-              {sourceSummary && (
-                <>
+            {isMentor ? (
+              <>
+                <div className="sidebar-section-label">Library</div>
+                <div className="sidebar-meta">
+                  <div className="sidebar-stat">
+                    <span>Teaching clips</span>
+                    <strong>
+                      {sourceSummary ? sourceSummary.youtube.toLocaleString() : health?.chunks ? "…" : "—"}
+                    </strong>
+                  </div>
                   <div className="sidebar-stat">
                     <span>Books</span>
-                    <strong>{sourceSummary.books.toLocaleString()}</strong>
+                    <strong>{sourceSummary ? sourceSummary.books.toLocaleString() : "—"}</strong>
+                  </div>
+                </div>
+
+                <div className="sidebar-section-label">From the library</div>
+                <ul className="sidebar-sources">
+                  {(sourceSummary?.top || []).slice(0, 8).map((s) => (
+                    <li key={s.source} title={s.source}>
+                      <span className="src-dot" />
+                      <span className="src-name">{s.source}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="sidebar-footer">Trained on {figure}&apos;s public teaching.</div>
+              </>
+            ) : (
+              <>
+                <div className="sidebar-section-label">Mode</div>
+                <div className="sidebar-meta">
+                  <div className="sidebar-stat">
+                    <span>Chat</span>
+                    <strong>Direct LLM</strong>
                   </div>
                   <div className="sidebar-stat">
-                    <span>YouTube</span>
-                    <strong>{sourceSummary.youtube.toLocaleString()}</strong>
+                    <span>Data</span>
+                    <strong>None</strong>
                   </div>
-                </>
-              )}
-            </div>
-
-            <div className="sidebar-section-label">Sources</div>
-            <ul className="sidebar-sources">
-              {(sourceSummary?.top || []).slice(0, 8).map((s) => (
-                <li key={s.source} title={s.source}>
-                  <span className="src-dot" />
-                  <span className="src-name">{s.source}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="sidebar-footer">
-              Inspired by {health?.figure || "Alex Hormozi"} — not the person.
-            </div>
+                </div>
+                <div className="sidebar-footer">Plain LLM chat — no mentor knowledge base.</div>
+              </>
+            )}
           </>
         )}
       </aside>
 
-      {/* Main Notion AI canvas */}
       <div className="notion-main">
         <header className="notion-topbar">
           <div className="topbar-left">
             {!sidebarOpen && (
-              <button type="button" className="icon-btn" onClick={() => setSidebarOpen(true)} aria-label="Open sidebar">
+              <button
+                type="button"
+                className="icon-btn"
+                onClick={() => setSidebarOpen(true)}
+                aria-label="Open sidebar"
+              >
                 ☰
               </button>
             )}
             <div className="topbar-title">
-              <NotionFace size={18} />
-              <span>AI</span>
+              {isMentor ? <MentorMark size={18} /> : <LlmMark size={18} />}
+              <span>{isMentor ? "Mentor" : "LLM"}</span>
             </div>
           </div>
-          <div className="topbar-right">
-            <button
-              type="button"
-              className={`ghost-chip ${panelOpen ? "active" : ""}`}
-              onClick={() => setPanelOpen((v) => !v)}
-            >
-              <IconSources />
-              Sources
-            </button>
-          </div>
+          {isMentor && (
+            <div className="topbar-right">
+              <button
+                type="button"
+                className={`ghost-chip ${panelOpen ? "active" : ""}`}
+                onClick={() => setPanelOpen((v) => !v)}
+              >
+                <IconSources />
+                Sources
+              </button>
+            </div>
+          )}
         </header>
 
-        <div className={`notion-body ${panelOpen ? "with-panel" : ""}`}>
+        <div className={`notion-body ${panelOpen && isMentor ? "with-panel" : ""}`}>
           <section className="notion-chat">
             {empty ? (
               <div className="notion-empty">
                 <div className="empty-face">
-                  <NotionFace size={40} />
+                  {isMentor ? <MentorMark size={40} /> : <LlmMark size={40} />}
                 </div>
-                <h1>How can I help you today?</h1>
+                <h1>{isMentor ? "What's the constraint?" : "What do you want to work on?"}</h1>
                 <p className="empty-sub">
-                  Ask about offers, leads, money models, pricing, or constraints — grounded in your
-                  knowledge base.
+                  {isMentor
+                    ? "Talk through offers, leads, money, sales, or growth — like a session with a sharp business mentor."
+                    : "Chat directly with the LLM — no mentor knowledge base, just a clean conversation."}
                 </p>
                 <div className="suggestion-grid">
-                  {STARTERS.map((s) => (
+                  {starters.map((s) => (
                     <button key={s} type="button" className="suggestion" onClick={() => ask(s)}>
                       {s}
                     </button>
@@ -300,59 +417,47 @@ export default function MentorApp() {
               </div>
             ) : (
               <div className="notion-thread">
-                {messages.map((m) => (
-                  <article key={m.id} className={`msg ${m.role}`}>
-                    {m.role === "assistant" ? (
-                      <div className="msg-avatar">
-                        <NotionFace size={22} />
-                      </div>
-                    ) : (
-                      <div className="msg-avatar user-av">You</div>
-                    )}
-                    <div className="msg-content">
-                      <div className="msg-author">{m.role === "user" ? "You" : "AI"}</div>
-                      <div className="msg-text">{formatAnswer(m.content)}</div>
-                      {m.meta && (
-                        <div className="msg-meta">
-                          <span className={`status-chip ${m.meta.grounded ? "ok" : "warn"}`}>
-                            {m.meta.grounded ? "Grounded" : "Insufficient evidence"}
-                          </span>
-                          <span className="status-chip muted">
-                            {(m.meta.confidence * 100).toFixed(0)}% confidence
-                          </span>
-                          {m.meta.citations?.length > 0 && (
-                            <span className="status-chip muted">{m.meta.citations.length} citations</span>
-                          )}
+                {messages.map((m) => {
+                  const sourceCount = m.meta?.retrieved_sources?.length || 0;
+                  return (
+                    <article key={m.id} className={`msg ${m.role}`}>
+                      {m.role === "assistant" && (
+                        <div className="msg-avatar">
+                          {isMentor ? <MentorMark size={22} /> : <LlmMark size={22} />}
                         </div>
                       )}
-                      {m.meta?.retrieved_sources?.length ? (
-                        <div className="cite-row">
-                          {m.meta.retrieved_sources.slice(0, 5).map((c) => (
-                            <button
-                              key={c.id}
-                              type="button"
-                              className="cite-link"
-                              onClick={() => {
-                                setActiveSources(m.meta?.retrieved_sources || []);
-                              }}
-                              title={c.excerpt || c.id}
-                            >
-                              {c.source}
-                              {c.page != null ? ` · p.${c.page}` : ""}
-                            </button>
-                          ))}
-                        </div>
-                      ) : null}
-                    </div>
-                  </article>
-                ))}
+                      <div className="msg-content">
+                        {m.role === "assistant" && (
+                          <div className="msg-author">{isMentor ? "Mentor" : "LLM"}</div>
+                        )}
+                        <div className="msg-text">{formatAnswer(m.content, isMentor)}</div>
+                        {isMentor && m.meta && (
+                          <div className="msg-meta">
+                            <span className="status-chip muted">
+                              {(m.meta.confidence * 100).toFixed(0)}% confidence
+                            </span>
+                          </div>
+                        )}
+                        {isMentor && m.role === "assistant" && sourceCount > 0 && (
+                          <button
+                            type="button"
+                            className="sources-inline"
+                            onClick={() => openSources(m.meta?.retrieved_sources || [])}
+                          >
+                            View {sourceCount} source{sourceCount === 1 ? "" : "s"}
+                          </button>
+                        )}
+                      </div>
+                    </article>
+                  );
+                })}
                 {loading && (
                   <article className="msg assistant">
                     <div className="msg-avatar">
-                      <NotionFace size={22} />
+                      {isMentor ? <MentorMark size={22} /> : <LlmMark size={22} />}
                     </div>
                     <div className="msg-content">
-                      <div className="msg-author">AI</div>
+                      <div className="msg-author">{isMentor ? "Mentor" : "LLM"}</div>
                       <div className="typing">
                         <span />
                         <span />
@@ -379,7 +484,7 @@ export default function MentorApp() {
                   ref={inputRef}
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  placeholder="Ask, write, or search for anything…"
+                  placeholder={isMentor ? "Ask your mentor…" : "Message the LLM…"}
                   rows={1}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" && !e.shiftKey) {
@@ -389,55 +494,65 @@ export default function MentorApp() {
                   }}
                 />
                 <div className="composer-bar">
-                  <span className="composer-hint">Enter to send · Shift+Enter for newline</span>
-                  <button type="submit" className="send-btn" disabled={loading || !input.trim()} aria-label="Send">
+                  <span className="composer-hint">Enter to send</span>
+                  <button
+                    type="submit"
+                    className="send-btn"
+                    disabled={loading || !input.trim()}
+                    aria-label="Send"
+                  >
                     <IconSend />
                   </button>
                 </div>
               </form>
               <p className="composer-disclaimer">
-                Style-inspired mentor. Not {health?.figure || "Alex Hormozi"}. Answers use your uploaded sources only.
+                {isMentor
+                  ? `Mentorship inspired by ${figure}'s public frameworks — not the person.`
+                  : "Direct LLM chat — answers are not grounded in the mentor knowledge base."}
               </p>
             </div>
           </section>
 
-          {panelOpen && (
+          {isMentor && panelOpen && (
             <aside className="notion-panel">
               <div className="panel-head">
                 <h3>Sources</h3>
-                <button type="button" className="icon-btn" onClick={() => setPanelOpen(false)} aria-label="Close">
+                <button
+                  type="button"
+                  className="icon-btn"
+                  onClick={() => setPanelOpen(false)}
+                  aria-label="Close"
+                >
                   <IconClose />
                 </button>
               </div>
-              <p className="panel-sub">Retrieved for the latest answer</p>
+              <p className="panel-sub">What this answer drew from</p>
 
               {activeSources.length > 0 ? (
                 <div className="panel-list">
                   {activeSources.map((s) => (
                     <div key={s.id} className="panel-card">
                       <div className="panel-card-title">{s.source}</div>
-                      <div className="panel-card-id">{s.id}</div>
                       {s.chapter_title && <div className="panel-card-meta">{s.chapter_title}</div>}
                       <div className="panel-card-meta">
                         {s.page != null && <span>p.{s.page}</span>}
                         {s.speaker && <span>{s.speaker}</span>}
-                        {s.score != null && <span>{s.score.toFixed(2)}</span>}
                       </div>
                       {s.excerpt && <p className="panel-excerpt">{s.excerpt}</p>}
                     </div>
                   ))}
                 </div>
               ) : (
-                <div className="panel-empty">Ask a question to see cited chunks and pages.</div>
+                <div className="panel-empty">Ask something — sources show up here when used.</div>
               )}
 
               {sourceSummary && (
                 <div className="panel-corpus">
-                  <h4>Knowledge base</h4>
+                  <h4>Library</h4>
                   <div className="panel-stats">
                     <div>
                       <strong>{sourceSummary.total.toLocaleString()}</strong>
-                      <span>chunks</span>
+                      <span>clips</span>
                     </div>
                     <div>
                       <strong>{sourceSummary.books.toLocaleString()}</strong>

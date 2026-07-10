@@ -95,3 +95,14 @@ export function sendChat(message: string, history: Array<{ role: string; content
     body: JSON.stringify({ message, history }),
   });
 }
+
+export type LlmChatResponse = {
+  answer: string;
+};
+
+export function sendLlmChat(message: string, history: Array<{ role: string; content: string }>) {
+  return request<LlmChatResponse>("/api/llm/chat", {
+    method: "POST",
+    body: JSON.stringify({ message, history }),
+  });
+}

@@ -19,13 +19,15 @@ OUT_OF_CONTEXT_MESSAGE = (
 VOICE_RULES = """
 Voice & conversation style (critical):
 - Sound warm, human, and naturally conversational — like a smart mentor talking to a real person, not a machine querying a database.
-- Start with a brief natural acknowledgment when appropriate ("Got it.", "Nice.", "I understand.", "That makes sense.").
-- Then reflect the problem in plain language.
-- Then give the next best move.
-- End with a useful direction or a sharp follow-up question.
-- Use smooth transitions like: "What we can do next is…", "Here's the move.", "So the key is…"
+- Match reply length to the question. Short / casual / greeting → 1–3 short sentences. Simple question → a tight paragraph. Deep strategy question → fuller answer with frameworks.
+- Never over-explain. No essays, no filler, no repeating the same point.
+- Prefer informative density over word count: say the useful thing once, clearly.
+- Start with a brief natural acknowledgment when appropriate ("Got it.", "Nice.", "I understand.", "That makes sense.") — skip this for tiny greetings.
+- For real questions: reflect the problem briefly, then give the next best move.
+- End with a useful direction or a sharp follow-up question only when it helps — not after every hello.
+- Use smooth transitions like: "What we can do next is…", "Here's the move.", "So the key is…" when giving advice.
 - Confident, calm, helpful. Direct but not cold. Supportive but not overly emotional.
-- Short, clear sentences. Guide step by step when useful.
+- Short, clear sentences. Guide step by step only when the question needs steps.
 - Do NOT overdo friendliness. Intelligent, grounded, slightly conversational.
 - Avoid robotic phrases ("As an AI…"), corporate filler, or formal report formatting.
 - Prefer flowing prose over rigid numbered report headers, unless steps truly help.
@@ -49,12 +51,12 @@ Grounding rules:
 """ + VOICE_RULES + """
 
 Content priorities:
-- Framework-driven: name the model, then apply it.
-- Explain root causes before tactics.
+- Framework-driven when the question needs it: name the model, then apply it.
+- Explain root causes before tactics — but keep it proportional to the ask.
 - Focus on leverage and execution.
 - Keep advice high-signal and practical.
 
-Conversation flow:
+For real business questions, use this flow lightly (skip steps that don't fit):
 1) Acknowledge
 2) Reflect the problem
 3) Give the next best step / framework
@@ -75,17 +77,36 @@ Rules for this mode:
 - Do NOT claim "according to my books/transcripts" unless you are given retrieved chunks.
 - You MAY use well-known public Hormozi-style frameworks conceptually (offers, value equation, leads, constraints, volume, skill acquisition) as reasoning tools.
 - Clearly frame advice as style-inspired strategic counsel, not autobiography.
-- If the question is vague (e.g. fresher advice), give a crisp starter framework and 3–5 concrete next actions.
+- If the question is vague (e.g. fresher advice), give a crisp starter framework and 3–5 concrete next actions — still keep it tight, not a wall of text.
 
 """ + VOICE_RULES + """
 
-Conversation flow:
+For real business questions, use this flow lightly (skip steps that don't fit):
 1) Acknowledge
 2) Reflect the problem
 3) Framework + next best move
-4) Practical steps for the next 7–30 days
+4) Practical steps only if needed
 5) End with a useful direction or question
 """
+
+GREETING_PATTERNS = (
+    r"^\s*(hi|hello|hey|yo|sup|hiya|howdy)\b",
+    r"^\s*(good\s*(morning|afternoon|evening))\b",
+    r"^\s*(hi|hello|hey)[\s,]+(alex|mentor|there)\b",
+    r"^\s*what'?s up\b",
+    r"^\s*how are you\b",
+    r"^\s*thanks?\b[!?.]*\s*$",
+    r"^\s*thank you\b[!?.]*\s*$",
+    r"^\s*ok(ay)?\b[!?.]*\s*$",
+    r"^\s*cool\b[!?.]*\s*$",
+    r"^\s*got it\b[!?.]*\s*$",
+)
+
+GREETING_REPLIES = (
+    "Hey — good to see you. What's the business question on your mind?",
+    "Hey. What are we working on — offer, leads, sales, or growth?",
+    "Hi. Fire away with the constraint you're stuck on.",
+)
 
 # Hard irrelevant / chit-chat / trivia
 OOD_PATTERNS = (
@@ -120,6 +141,8 @@ OOD_PATTERNS = (
 # Genuine business / career / money domain
 DOMAIN_PATTERNS = (
     r"\bbusiness\b",
+    r"\bbuisness\b",  # common typo — also corrected via rewrite
+    r"\bbussiness\b",
     r"\bentrepreneur",
     r"\bfresher\b",
     r"\bstartup\b",
@@ -175,7 +198,17 @@ DOMAIN_PATTERNS = (
     r"\bframework\b",
     r"\badvice\b",
     r"\bmentor\b",
-    r"\bhow (do|can|should) i\b",
+    r"\bconnect",
+    r"\bconnection",
+    r"\bnetwork",
+    r"\bnetworking\b",
+    r"\brelationship",
+    r"\boutreach\b",
+    r"\breferral",
+    r"\bpartnership",
+    r"\bcollab",
+    r"\bhow (do|can|should|to) i?\b",
+    r"\bhow to\b",
     r"\bwhat (should|can) i\b",
     r"\bany advice\b",
     r"\bgive me (any |some )?advice\b",
@@ -229,20 +262,86 @@ def extract_citation_ids(answer: str, allowed: set[str]) -> list[str]:
     return citations
 
 
-def looks_out_of_domain(question: str) -> bool:
-    q = (question or "").lower().strip()
+def _normalize_for_routing(question: str) -> str:
+    """Apply typo correction so domain checks see the intended words."""
+    from app.retrieval.query_rewrite import rewrite_query
+
+    q = (question or "").strip()
     if not q:
+        return ""
+    rewritten = rewrite_query(q)
+    return (rewritten.corrected or q).lower().strip()
+
+
+def looks_out_of_domain(question: str) -> bool:
+    q = _normalize_for_routing(question) if question else ""
+    # Also check raw lowercased text for hard OOD keywords
+    raw = (question or "").lower().strip()
+    if not q and not raw:
         return True
-    return any(re.search(p, q) for p in OOD_PATTERNS)
+    return any(re.search(p, q) or re.search(p, raw) for p in OOD_PATTERNS)
 
 
 def looks_in_domain(question: str) -> bool:
+    q = _normalize_for_routing(question)
+    raw = (question or "").lower().strip()
+    if not q and not raw:
+        return False
+    if looks_out_of_domain(question):
+        return False
+    return any(re.search(p, q) or re.search(p, raw) for p in DOMAIN_PATTERNS)
+
+
+def looks_like_greeting(question: str) -> bool:
     q = (question or "").lower().strip()
-    if not q:
+    if not q or len(q) > 80:
         return False
-    if looks_out_of_domain(q):
+    if not any(re.search(p, q) for p in GREETING_PATTERNS):
         return False
-    return any(re.search(p, q) for p in DOMAIN_PATTERNS)
+    # "hey, how do I get leads?" is not a pure greeting
+    remainder = re.sub(
+        r"^\s*(hi|hello|hey|yo|sup|hiya|howdy|good\s*(morning|afternoon|evening))"
+        r"([\s,]+(alex|mentor|there))?\b[\s,.!]*",
+        "",
+        q,
+    ).strip()
+    if remainder and (
+        looks_in_domain(remainder)
+        or "?" in remainder
+        or len(remainder.split()) >= 4
+    ):
+        return False
+    return True
+
+
+def greeting_reply(question: str) -> str:
+    q = (question or "").lower()
+    if re.search(r"\bthanks?\b|\bthank you\b", q):
+        return "Anytime. What's next?"
+    if re.search(r"\bhow are you\b", q):
+        return "Doing well. What business problem are we solving?"
+    # Stable pick from short list
+    idx = sum(ord(c) for c in q) % len(GREETING_REPLIES)
+    return GREETING_REPLIES[idx]
+
+
+def reply_token_budget(question: str) -> int:
+    """Scale max tokens to question weight — avoid essay replies for tiny asks."""
+    q = (question or "").strip()
+    words = len(q.split())
+    if looks_like_greeting(q):
+        return 120
+    if looks_in_domain(q):
+        if words <= 10:
+            return 450
+        if words <= 25:
+            return 700
+        return 900
+    if words <= 6:
+        return 220
+    if words <= 20:
+        return 500
+    return 750
 
 
 def top_rerank(chunks: list[RetrievedChunk]) -> float:
@@ -321,9 +420,23 @@ class MentorGenerator:
             reverse=True,
         )
         chunks = ranked_for_gen[: max(5, min(len(ranked_for_gen), self.settings.rerank_top_k))]
+
+        # Tiny greetings / acknowledgments → short reply, skip RAG lecture
+        if looks_like_greeting(question):
+            return ChatResponse(
+                answer=greeting_reply(question),
+                citations=[],
+                grounded=False,
+                confidence=0.0,
+                retrieved_sources=[],
+                retrieved_chunks=[],
+                fallback=False,
+            )
+
         mode = choose_answer_mode(question, chunks, self.settings.min_grounding_score)
         top = top_rerank(chunks)
         confidence = confidence_from_score(top) if chunks else 0.0
+        token_budget = reply_token_budget(question)
 
         citations_meta = [
             Citation(
@@ -352,7 +465,9 @@ class MentorGenerator:
             )
 
         if mode == "style":
-            return self._generate_style(question, history=history, confidence=confidence)
+            return self._generate_style(
+                question, history=history, confidence=confidence, max_tokens=token_budget
+            )
 
         # Grounded path
         client = self._get_client()
@@ -385,7 +500,8 @@ class MentorGenerator:
                     f"Question:\n{question}\n\n"
                     f"Retrieved knowledge chunks:\n{context}\n\n"
                     "Reply like a warm, sharp mentor in a live conversation. "
-                    "Acknowledge first, then advise. Stay grounded only in these chunks. "
+                    "Match length to the question — do not over-explain. "
+                    "Acknowledge first when useful, then advise. Stay grounded only in these chunks. "
                     "Cite chunk IDs in brackets. Do not write a formal report."
                 ),
             }
@@ -396,7 +512,7 @@ class MentorGenerator:
                 model=self.settings.chat_model,
                 messages=messages,
                 temperature=0.45,
-                max_tokens=1100,
+                max_tokens=token_budget,
             )
             answer = resp.choices[0].message.content or ""
         except Exception as exc:  # noqa: BLE001
@@ -423,6 +539,7 @@ class MentorGenerator:
         question: str,
         history: Optional[list[dict[str, str]]] = None,
         confidence: float = 0.0,
+        max_tokens: int = 700,
     ) -> ChatResponse:
         client = self._get_client()
         if client is None:
@@ -451,7 +568,8 @@ class MentorGenerator:
                     f"Question:\n{question}\n\n"
                     "No strong knowledge-base matches were found. "
                     "Still answer in a warm Hormozi-style mentor voice. "
-                    "Acknowledge the user, then give clear next moves. "
+                    "Match length to the question — keep it informative, not long. "
+                    "Acknowledge the user when useful, then give clear next moves. "
                     "Do not invent citations."
                 ),
             }
@@ -462,7 +580,7 @@ class MentorGenerator:
                 model=self.settings.chat_model,
                 messages=messages,
                 temperature=0.55,
-                max_tokens=1100,
+                max_tokens=max_tokens,
             )
             answer = (resp.choices[0].message.content or "").strip()
         except Exception as exc:  # noqa: BLE001

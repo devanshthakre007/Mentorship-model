@@ -8,7 +8,15 @@ from pydantic import BaseModel, Field
 
 from app.config import get_settings
 from app.generation import MentorGenerator
-from app.models.schemas import ChatRequest, ChatResponse, HealthResponse, IndexStats
+from app.generation.plain_llm import PlainLLMChat
+from app.models.schemas import (
+    ChatRequest,
+    ChatResponse,
+    HealthResponse,
+    IndexStats,
+    LlmChatRequest,
+    LlmChatResponse,
+)
 from app.retrieval import HybridRetriever
 
 logger = logging.getLogger(__name__)
@@ -16,6 +24,7 @@ router = APIRouter()
 
 _retriever: Optional[HybridRetriever] = None
 _generator: Optional[MentorGenerator] = None
+_plain_llm: Optional[PlainLLMChat] = None
 
 
 def get_retriever() -> HybridRetriever:
@@ -34,6 +43,13 @@ def get_generator() -> MentorGenerator:
     if _generator is None:
         _generator = MentorGenerator(get_settings())
     return _generator
+
+
+def get_plain_llm() -> PlainLLMChat:
+    global _plain_llm
+    if _plain_llm is None:
+        _plain_llm = PlainLLMChat(get_settings())
+    return _plain_llm
 
 
 class RebuildRequest(BaseModel):
@@ -94,6 +110,16 @@ def chat(req: ChatRequest, include_chunks: bool = Query(default=False)) -> ChatR
         return response
     except Exception as exc:  # noqa: BLE001
         logger.exception("Chat failed")
+        raise HTTPException(status_code=500, detail=str(exc)) from exc
+
+
+@router.post("/llm/chat", response_model=LlmChatResponse)
+def llm_chat(req: LlmChatRequest) -> LlmChatResponse:
+    try:
+        answer = get_plain_llm().chat(req.message, history=req.history)
+        return LlmChatResponse(answer=answer)
+    except Exception as exc:  # noqa: BLE001
+        logger.exception("LLM chat failed")
         raise HTTPException(status_code=500, detail=str(exc)) from exc
 
 

@@ -78,6 +78,73 @@ input {
   margin-bottom: 6px;
 }
 
+.sidebar-modes {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mode-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: transparent;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+  color: var(--notion-text-secondary);
+}
+
+.mode-btn:hover {
+  background: var(--notion-sidebar-hover);
+  color: var(--notion-text);
+}
+
+.mode-btn.active {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--notion-text);
+}
+
+.mode-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  background: #1a1a1a;
+  color: #ebebeb;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.mode-btn.active .mode-icon {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: #222222;
+}
+
+.mode-label {
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.notion-sidebar.collapsed .mode-label {
+  display: none;
+}
+
+.notion-sidebar.collapsed .mode-btn {
+  justify-content: center;
+  padding: 6px 4px;
+}
+
 .workspace-btn {
   width: 100%;
   display: flex;
@@ -387,17 +454,34 @@ input {
 .notion-thread {
   flex: 1;
   overflow: auto;
-  padding: 24px 24px 8px;
-  max-width: 780px;
+  padding: 24px 20px 8px;
+  max-width: 900px;
   width: 100%;
   margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
 .msg {
   display: flex;
   gap: 12px;
-  margin-bottom: 28px;
+  margin-bottom: 20px;
   animation: fadeUp 0.25s ease both;
+  width: 100%;
+}
+
+.msg.assistant {
+  align-self: flex-start;
+  max-width: 92%;
+  padding-right: 12%;
+}
+
+.msg.user {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+  max-width: 78%;
+  padding-left: 22%;
 }
 
 .msg-avatar {
@@ -405,32 +489,31 @@ input {
   width: 28px;
   height: 28px;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   margin-top: 2px;
-}
-
-.msg-avatar.user-av {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: #1a1a1a;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  color: var(--notion-text);
-  font-size: 10px;
-  font-weight: 650;
 }
 
 .msg-content {
   min-width: 0;
   flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.msg.user .msg-content {
+  align-items: flex-end;
+}
+
+.msg.assistant .msg-content {
+  align-items: flex-start;
 }
 
 .msg-author {
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
-  margin-bottom: 4px;
-  color: var(--notion-text);
+  margin-bottom: 6px;
+  color: var(--notion-text-secondary);
 }
 
 .msg-text {
@@ -438,6 +521,19 @@ input {
   font-size: 15px;
   line-height: 1.6;
   color: var(--notion-text);
+}
+
+.msg.user .msg-text {
+  text-align: right;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px 14px 4px 14px;
+  padding: 10px 14px;
+}
+
+.msg.assistant .msg-text {
+  text-align: left;
+  padding: 2px 0;
 }
 
 .msg-text strong {
@@ -459,43 +555,26 @@ input {
   color: var(--notion-text-secondary);
 }
 
-.status-chip.ok {
-  background: rgba(15, 123, 108, 0.1);
-  color: var(--notion-green);
-}
-
-.status-chip.warn {
-  background: rgba(203, 145, 47, 0.12);
-  color: var(--notion-amber);
-}
-
 .status-chip.muted {
   color: var(--notion-text-tertiary);
 }
 
-.cite-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 10px;
-}
-
-.cite-link {
-  border: 1px solid var(--notion-border-strong);
-  background: rgba(255, 255, 255, 0.03);
-  border-radius: 4px;
-  padding: 3px 8px;
+.sources-inline {
+  margin-top: 8px;
+  border: none;
+  background: transparent;
+  padding: 0;
   font-size: 12px;
-  color: var(--notion-blue);
+  color: var(--notion-text-tertiary);
   cursor: pointer;
-  max-width: 220px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(255, 255, 255, 0.2);
 }
 
-.cite-link:hover {
-  background: var(--notion-blue-soft);
+.sources-inline:hover {
+  color: var(--notion-text-secondary);
+  text-decoration-color: rgba(255, 255, 255, 0.4);
 }
 
 .typing {
@@ -771,5 +850,15 @@ input {
 
   .suggestion-grid {
     grid-template-columns: 1fr;
+  }
+
+  .msg.assistant {
+    max-width: 95%;
+    padding-right: 4%;
+  }
+
+  .msg.user {
+    max-width: 88%;
+    padding-left: 8%;
   }
 }
